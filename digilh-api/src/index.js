@@ -2,6 +2,7 @@ import { Hono } from 'hono';
 import { logger } from 'hono/logger';
 
 import server from '../dist/server.js';
+import openApiDoc from '../docs/openapi.json';
 
 const app = new Hono();
 
@@ -27,23 +28,26 @@ app.get('/:filename{favicon.(ico|png|svg)}', (c) => {
 	);
 });
 
-app.get('/', async (c) => {
-	const isBun = typeof Bun !== 'undefined';
-	const isEdge = typeof EdgeRuntime !== 'undefined';
-	const isDeno = typeof Deno !== 'undefined';
-	return c.json({
-		runtime: { isBun, isEdge, isDeno },
-		nodeEnv: process.env.NODE_ENV,
-		timezone: process.env.TZ,
-		versions: {
-			bun: isBun ? Bun.version : null,
-			node: typeof process !== 'undefined' ? process.versions?.node : null,
-			v8: typeof process !== 'undefined' ? process.versions?.v8 : null
-		},
-		vercelRegion: process.env.VERCEL_REGION || 'local',
-		arch: typeof process !== 'undefined' ? process.arch : null,
-		platform: typeof process !== 'undefined' ? process.platform : null
-	});
+app.get('/openapi.json', (c) => c.json(openApiDoc));
+
+app.get('/', (c) => {
+	return c.html(`
+<!doctype html>
+<html>
+  <head>
+    <title>API Reference</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  </head>
+  <body>
+    <!-- Arahkan data-url ke lokasi file openapi.json Anda -->
+    <script
+      id="api-reference"
+      data-url="/openapi.json"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference"></script>
+  </body>
+</html>
+`);
 });
 
 app.route('/', server);
