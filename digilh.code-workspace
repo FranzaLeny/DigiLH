@@ -1,0 +1,76 @@
+{
+	"folders": [
+		{
+			"name": "DigiLH (Root)",
+			"path": "."
+		},
+		{
+			"name": "digilh-api",
+			"path": "digilh-api"
+		},
+		{
+			"name": "digilh-web",
+			"path": "digilh-web"
+		},
+		{
+			"name": "digilh-mobile",
+			"path": "digilh-mobile"
+		},
+		{
+			"name": "digilh-sync",
+			"path": "digilh-sync"
+		},
+		{
+			"name": "digilh-infra",
+			"path": "digilh-infra"
+		}
+	],
+	"settings": {
+		"files.eol": "\n",
+		"editor.formatOnSave": true,
+		"explorer.sortOrder": "type",
+		"explorer.sortOrderLexicographicOptions": "unicode",
+		"js/ts.tsserver.maxMemory": 4096,
+		"typescript.tsserver.maxTsServerMemory": 4096,
+		"search.exclude": {
+			"**/node_modules": true,
+			"**/.next": true,
+			"**/dist": true,
+			"**/.dist": true,
+			"**/out": true,
+			"**/coverage": true,
+			"**/.git": true,
+			"digilh-mobile/build": true,
+			"digilh-mobile/.dart_tool": true,
+			"**/*.db": true,
+			"**/*.db-*": true,
+			"digilh-infra/caddy.exe": true
+		},
+		"files.watcherExclude": {
+			"**/.git/objects/**": true,
+			"**/.git/subtree-cache/**": true,
+			"**/node_modules/**": true,
+			"**/.next/**": true,
+			"**/dist/**": true,
+			"**/.dist/**": true,
+			"**/out/**": true,
+			"**/coverage/**": true,
+			"digilh-mobile/build/**": true,
+			"digilh-mobile/.dart_tool/**": true,
+			"digilh-api/docs/**": true,
+			"digilh-sync/*.db*": true
+		}
+	},
+	"extensions": {
+		"recommendations": [
+			"biomejs.biome",
+			"bradlc.vscode-tailwindcss",
+			"Dart-Code.flutter",
+			"Dart-Code.dart-code",
+			"oven.bun-vscode",
+			"github.vscode-github-actions",
+			"ms-azuretools.vscode-docker",
+			"redhat.vscode-xml"
+		]
+	}
+}

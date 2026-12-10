@@ -1,0 +1,103 @@
+name: Monorepo CI
+
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    name: Detect Changed Apps
+    runs-on: ubuntu-latest
+    outputs:
+      api: ${{ steps.filter.outputs.api }}
+      web: ${{ steps.filter.outputs.web }}
+      mobile: ${{ steps.filter.outputs.mobile }}
+      sync: ${{ steps.filter.outputs.sync }}
+    steps:
+      - name: Enforce PR Source Branch Policy for main
+        if: ${{ github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref != 'dev' }}
+        run: |
+          echo "::error::PR ke branch 'main' HANYA diizinkan dari branch 'dev' (source saat ini: '${{ github.head_ref }}'). Ajukan PR ke branch 'dev' terlebih dahulu."
+          exit 1
+
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            api:
+              - 'digilh-api/**'
+              - '.github/workflows/api-ci.yml'
+            web:
+              - 'digilh-web/**'
+              - '.github/workflows/web-ci.yml'
+            mobile:
+              - 'digilh-mobile/**'
+              - '.github/workflows/mobile-ci.yml'
+            sync:
+              - 'digilh-sync/**'
+              - '.github/workflows/sync-ci.yml'
+
+  api-ci:
+    name: API CI
+    needs: changes
+    if: ${{ needs.changes.outputs.api == 'true' }}
+    uses: ./.github/workflows/api-ci.yml
+    secrets: inherit
+
+  web-ci:
+    name: Web CI
+    needs: changes
+    if: ${{ needs.changes.outputs.web == 'true' }}
+    uses: ./.github/workflows/web-ci.yml
+    secrets: inherit
+
+  mobile-ci:
+    name: Mobile CI
+    needs: changes
+    if: ${{ needs.changes.outputs.mobile == 'true' }}
+    uses: ./.github/workflows/mobile-ci.yml
+    secrets: inherit
+
+  sync-ci:
+    name: Sync CI
+    needs: changes
+    if: ${{ needs.changes.outputs.sync == 'true' }}
+    uses: ./.github/workflows/sync-ci.yml
+    secrets: inherit
+
+  ci-gate:
+    name: CI Gate
+    runs-on: ubuntu-latest
+    needs: [changes, api-ci, web-ci, mobile-ci, sync-ci]
+    if: ${{ always() }}
+    steps:
+      - name: Verify All Triggered Workflows
+        run: |
+          echo "changes=${{ needs.changes.result }}"
+          echo "api=${{ needs.api-ci.result }}"
+          echo "web=${{ needs.web-ci.result }}"
+          echo "mobile=${{ needs.mobile-ci.result }}"
+          echo "sync=${{ needs.sync-ci.result }}"
+
+          if [ "${{ needs.changes.result }}" != "success" ]; then
+            echo "Branch policy check or path detection failed."
+            exit 1
+          fi
+
+          for status in "${{ needs.api-ci.result }}" "${{ needs.web-ci.result }}" "${{ needs.mobile-ci.result }}" "${{ needs.sync-ci.result }}"; do
+            if [ "$status" != "success" ] && [ "$status" != "skipped" ]; then
+              echo "One or more triggered CI workflows failed or were cancelled (status: $status)."
+              exit 1
+            fi
+          done

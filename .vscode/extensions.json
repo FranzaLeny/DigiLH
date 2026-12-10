@@ -1,0 +1,12 @@
+{
+	"recommendations": [
+		"biomejs.biome",
+		"bradlc.vscode-tailwindcss",
+		"Dart-Code.flutter",
+		"Dart-Code.dart-code",
+		"oven.bun-vscode",
+		"github.vscode-github-actions",
+		"ms-azuretools.vscode-docker",
+		"redhat.vscode-xml"
+	]
+}

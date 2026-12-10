@@ -1,0 +1,15 @@
+# Analisis Kode: Entry Points & Server
+
+> **Panduan**: Ikuti prosedur di [00-panduan-eksekusi.md](./00-panduan-eksekusi.md).  
+> **Cakupan**: Entry points, server runtime, dan rute utama aplikasi.  
+> **Catatan**: Simpan file ini segera setelah selesai menganalisis 1 file kode untuk mencegah hilangnya progress jika terjadi gangguan koneksi/jaringan.
+
+| File Path                                    | Status      | Commit ID | Waktu      | Review Rules | Potensi Bugs                                                                                                                                                                                           |
+| -------------------------------------------- | ----------- | --------- | ---------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`routes.ts`](../../src/routes.ts)           | [x] Selesai | f7561ad   | 2026-12-07 | Sesuai       | Telah diperbaiki: `origin` CORS dibatasi ke `TRUSTED_ORIGINS` (fallback `localhost`/`127.0.0.1` hanya di non-production). Format `errorCode` pada `app.onError` dipertahankan sesuai kontrak saat ini. |
+| [`server.ts`](../../src/server.ts)           | [x] Selesai | f7561ad   | 2026-12-06 | Sesuai       | Telah diperbaiki: menggunakan factory.createApp() sesuai aturan route layer.                                                                                                                           |
+| [`server-dev.ts`](../../src/server-dev.ts)   | [x] Selesai | f7561ad   | 2026-12-06 | Sesuai       | Scalar OpenAPI URL diubah ke `/api/doc` (endpoint `/doc` dan `/api/doc` keduanya terdaftar); dev server entry dikecualikan dari `factory.createApp()`. Aman.                                           |
+| [`server-bun.ts`](../../src/server-bun.ts)   | [x] Selesai | f7561ad   | 2026-12-06 | Sesuai       | Telah diperbaiki: variabel env port membaca process.env.PORT atau process.env.port dengan benar.                                                                                                       |
+| [`server-node.ts`](../../src/server-node.ts) | [x] Selesai | f7561ad   | 2026-12-06 | Sesuai       | Entry point Node.js server. Menggunakan process.env.PORT, requestTimeout 60s, import app dari server.ts. Telah direview dan aman.                                                                      |
+| [`index.js`](../../src/index.js)             | [x] Selesai | f7561ad   | 2026-12-06 | Sesuai       | Entry wrapper serverless Vercel (eksternal runtime JS). Telah direview dan aman.                                                                                                                       |
+| `src/vercel.ts` _(dihapus)_                  | [x] Selesai | f7561ad   | 2026-12-06 | Sesuai       | File dihapus (digantikan oleh src/index.js & src/server.ts pada refactor server).                                                                                                                      |

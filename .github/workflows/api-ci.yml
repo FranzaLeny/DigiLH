@@ -1,0 +1,64 @@
+name: API CI
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  pull-requests: write
+  contents: read
+
+defaults:
+  run:
+    working-directory: digilh-api
+
+jobs:
+  check:
+    name: API Lint, Typecheck & Tests
+    runs-on: ubuntu-latest
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: admin
+          POSTGRES_PASSWORD: admin
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Git checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: 1.4.4
+
+      - name: Install dependencies
+        run: bun install
+
+      - name: Run Code Quality Checks
+        run: bun run check
+
+      - name: Run Unit Tests (includes automated setup)
+        run: bun run test:ci
+        env:
+          DB_URL_DEFAULT: postgresql://admin:admin@localhost:5432/postgres
+          DB_URL_TEST: postgresql://admin:admin@localhost:5432/digilh_test
+          DB_URL: postgresql://admin:admin@localhost:5432/digilh_test
+
+      - name: Coverage Report
+        if: github.event_name == 'pull_request'
+        uses: 70-10/bun-coverage-report-action@v1.0.3
+        with:
+          lcov-path: digilh-api/coverage/lcov.info
+          min-coverage: 90

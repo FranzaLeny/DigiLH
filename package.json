@@ -1,0 +1,28 @@
+{
+	"name": "digilh-monorepo",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Root orchestrator workspace for DigiLH ecosystem (API, Web, Mobile, Sync, Infra)",
+	"scripts": {
+		"install:api": "bun install --cwd digilh-api",
+		"install:web": "bun install --cwd digilh-web",
+		"install:sync": "npm --prefix digilh-sync install",
+		"install:mobile": "cd digilh-mobile && flutter pub get",
+		"dev:api": "bun run --cwd digilh-api dev",
+		"dev:web": "bun run --cwd digilh-web dev",
+		"dev:sync": "npm --prefix digilh-sync run dev",
+		"dev:caddy": "digilh-infra/caddy.exe run --config digilh-infra/Caddyfile",
+		"check:api": "bun run --cwd digilh-api check",
+		"check:web": "bun run --cwd digilh-web check",
+		"check:sync": "npm --prefix digilh-sync run lint",
+		"tsc:sync": "npm --prefix digilh-sync run tsc:check",
+		"check:mobile": "cd digilh-mobile && flutter analyze",
+		"check:caddy": "digilh-infra/caddy.exe validate --config digilh-infra/Caddyfile",
+		"check:all": "bun run check:api && bun run check:web && bun run check:sync && bun run check:mobile && bun run check:caddy",
+		"test:api": "bun run --cwd digilh-api test:ci",
+		"test:mobile": "cd digilh-mobile && flutter test",
+		"build:api": "bun run --cwd digilh-api build:vercel",
+		"build:web": "bun run --cwd digilh-web build",
+		"build:sync": "npm --prefix digilh-sync run build"
+	}
+}

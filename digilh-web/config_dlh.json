@@ -1,0 +1,104 @@
+{
+	"app": {
+		"brandName": "DigiLH",
+		"countryName": "Indonesia",
+		"creator": "F.X.I.L",
+		"description": "DigiLH (Digitalisasi Integrasi Tata Kelola Lingkungan Hidup) adalah aplikasi terpadu Dinas Lingkungan Hidup Kabupaten Lembata yang mengintegrasikan administrasi persuratan, presensi kepegawaian, perencanaan anggaran, pertanggungjawaban keuangan, dan pengaduan publik secara transparan serta akurat.",
+		"facebookUrl": "https://www.facebook.com",
+		"instagramUrl": "https://www.instagram.com",
+		"locale": "id",
+		"logoUrl": "/images/logo/app-logo.webp",
+		"metaDescription": "DigiLH adalah platform tata kelola terpadu Dinas Lingkungan Hidup Kabupaten Lembata untuk administrasi dinas, presensi, anggaran, dan pengaduan masyarakat.",
+		"name": "DigiLH Lembata",
+		"nameDescription": "DigiLH (Digitalisasi Integrasi Tata Kelola Lingkungan Hidup)",
+		"ogDescription": "DigiLH (Digitalisasi Integrasi Tata Kelola Lingkungan Hidup) adalah platform terpadu Dinas Lingkungan Hidup Kabupaten Lembata untuk tata kelola administrasi kedinasan dan pelayanan publik.",
+		"ogImageUrl": "/images/logo/og-image.png",
+		"organization": "Dinas Lingkungan Hidup Kabupaten Lembata",
+		"version": "1.0.0-RC.7",
+		"youtubeUrl": "https://www.youtube.com",
+		"code": "default"
+	},
+	"organization": {
+		"nama": "Pemerintah Kabupaten Lembata",
+		"unit": "Dinas Lingkungan Hidup",
+		"singkatanUnit": "DLH",
+		"subUnit": "",
+		"jalan": "Jl. Trans Atadei",
+		"kota": "Lewoleba",
+		"provinsi": "Nusa Tenggara Timur",
+		"negara": "Indonesia",
+		"kodePos": "86611",
+		"kabupaten": "Lembata",
+		"latitude": "-8.392526772110958",
+		"longitude": "123.41397774603502",
+		"tlp": "(0383) 2343335",
+		"posEl": "dinaslingkunganhidup2016@gmail.com",
+		"laman": "https://www.dlh.lembata.go.id",
+		"logoUrl": "/images/logo/app-logo.webp",
+		"whatsapp": "628123456789",
+		"complaintEmail": "pengaduan@opd.com",
+		"hariKerja": "Senin – Jumat, 08.00 – 16.00 WITA",
+		"mapUrl": "https://www.google.com/maps/place/Dinas+Lingkungan+Hidup/@-8.3925522,123.4119976,17.25z/data=!4m6!3m5!1s0x2dab73344e901547:0xac304aba552817d3!8m2!3d-8.3928725!4d123.4140392!16s%2Fg%2F11m40hv8qx?entry=ttu&g_ep=EgoyMDI2MDUxMy4wIKXMDSoASAFQAw%3D%3D",
+		"mapImage": "/images/map/dlh.webp",
+		"facebook": "https://www.facebook.com",
+		"instagram": "https://www.instagram.com",
+		"twitter": "https://www.twitter.com",
+		"youtube": "https://www.youtube.com"
+	},
+	"landing": {
+		"hero": {
+			"titles": ["Dinas Lingkungan Hidup", "Kabupaten Lembata"],
+			"description": "Aksi Nyata untuk Lembata Lestari, Jaga Bumi Lomblen Hari Ini dan Nanti."
+		},
+		"features": {
+			"title": "Bidang Organisasi",
+			"description": "Struktur organisasi yang terdiri dari berbagai bidang untuk mendukung tata kelola lingkungan.",
+			"items": [
+				{
+					"id": 1,
+					"title": "Bidang Penataan, Perlindungan, dan Pengelolaan Lingkungan Hidup",
+					"description": "Bertugas merencanakan, melaksanakan, mengendalikan, dan mengevaluasi pelaksanaan tugas di bidang penataan, perlindungan, dan pengelolaan lingkungan hidup.",
+					"icon": "building"
+				},
+				{
+					"id": 2,
+					"title": "Bidang Pengelolaan Sampah, Limbah B3, dan Peningkatan Kapasitas",
+					"description": "Bertugas merencanakan, melaksanakan, mengendalikan, dan mengevaluasi pengelolaan sampah, limbah bahan beracun berbahaya, dan peningkatan kapasitas.",
+					"icon": "building"
+				},
+				{
+					"id": 3,
+					"title": "Bidang Pengendalian Pencemaran dan Kerusakan Lingkungan Hidup",
+					"description": "Bertugas merencanakan, melaksanakan, mengendalikan, dan mengevaluasi penataan dan peningkatan kapasitas lingkungan hidup.",
+					"icon": "building"
+				}
+			]
+		},
+		"about": {
+			"name": "DLH Lembata",
+			"nameDescription": "Dinas Lingkungan Hidup Kabupaten Lembata",
+			"address": "Jl. Trans Atadei, Lewoleba, Lembata, Nusa Tenggara Timur, Indonesia",
+			"description": "Dinas Lingkungan Hidup Kabupaten Lembata adalah Perangkat Daerah yang melaksanakan urusan pemerintahan daerah Kabupaten di Bidang Lingkungan Hidup",
+			"badge": "Tentang Kami",
+			"titles": ["Dinas Lingkungan Hidup", "Kabupaten Lembata"],
+			"functionsTitle": "Fungsi Utama:",
+			"functions": [
+				"Perumusan dan pelaksanaan kebijakan teknis di bidang lingkungan hidup.",
+				"Pengelolaan sampah dan limbah bahan beracun berbahaya (B3) serta peningkatan kapasitas masyarakat.",
+				"Pengendalian pencemaran dan kerusakan lingkungan hidup, termasuk pemantauan sumber daya alam.",
+				"Pelaksanaan administrasi dan dukungan operasional.",
+				"Pembinaan dan pengawasan terhadap UPTD.",
+				"Penegakan hukum lingkungan dan penyelesaian sengketa lingkungan."
+			],
+			"visionTitle": "Visi",
+			"visionDescription": "Tata Kelola Lingkungan yang Berkelanjutan"
+		},
+		"footer": {
+			"quickLinks": [
+				{ "label": "Masuk", "href": "/sign-in" },
+				{ "label": "Bidang", "href": "#features" },
+				{ "label": "Tentang", "href": "#about" }
+			]
+		}
+	}
+}

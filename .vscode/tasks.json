@@ -1,0 +1,107 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "DigiLH: Start All (Windows Terminal)",
+			"type": "shell",
+			"command": ".\\dev-wt.bat",
+			"windows": {
+				"command": "cmd /c dev-wt.bat"
+			},
+			"problemMatcher": [],
+			"group": "none"
+		},
+		{
+			"label": "API: Check (Biome + TSC)",
+			"type": "shell",
+			"command": "bun run check",
+			"options": {
+				"cwd": "${workspaceFolder}/digilh-api"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "API: Dev",
+			"type": "shell",
+			"command": "bun run dev",
+			"options": {
+				"cwd": "${workspaceFolder}/digilh-api"
+			},
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Web: Check (Biome + TSC)",
+			"type": "shell",
+			"command": "bun run check",
+			"options": {
+				"cwd": "${workspaceFolder}/digilh-web"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Web: Build",
+			"type": "shell",
+			"command": "bun run build",
+			"options": {
+				"cwd": "${workspaceFolder}/digilh-web"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Web: Dev",
+			"type": "shell",
+			"command": "bun run dev",
+			"options": {
+				"cwd": "${workspaceFolder}/digilh-web"
+			},
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Sync: Check (Biome)",
+			"type": "shell",
+			"command": "npx biome check .",
+			"options": {
+				"cwd": "${workspaceFolder}/digilh-sync"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Sync: Build (Electron Vite)",
+			"type": "shell",
+			"command": "npm run build",
+			"options": {
+				"cwd": "${workspaceFolder}/digilh-sync"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Mobile: Analyze",
+			"type": "shell",
+			"command": "flutter analyze",
+			"options": {
+				"cwd": "${workspaceFolder}/digilh-mobile"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Mobile: Test",
+			"type": "shell",
+			"command": "flutter test",
+			"options": {
+				"cwd": "${workspaceFolder}/digilh-mobile"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Infra: Validate Caddyfile",
+			"type": "shell",
+			"command": "./caddy.exe validate --config ./Caddyfile",
+			"options": {
+				"cwd": "${workspaceFolder}/digilh-infra"
+			},
+			"problemMatcher": []
+		}
+	]
+}

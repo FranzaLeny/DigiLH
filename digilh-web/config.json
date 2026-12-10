@@ -1,0 +1,55 @@
+{
+	"name": "DigiLH Lembata",
+	"brandName": "DigiLH",
+	"countryName": "Indonesia",
+	"creator": "F.X.I.L",
+	"locale": "id",
+	"logoUrl": "/images/logo/app-logo.webp",
+	"presensiAppDownloadUrl": "https://github.com/FranzaLeny/dlh-presensi-flutter/releases",
+	"organization": "Dinas Lingkungan Hidup Kabupaten Lembata",
+	"twitterHandle": "@dlh_lembata",
+	"version": "1.0.0-RC.7",
+	"isEnvironmentalWeb": true,
+	"meta": {
+		"title": "DigiLH Lembata - Tata Kelola Lingkungan Hidup Kab. Lembata",
+		"description": "DigiLH adalah platform tata kelola terpadu Dinas Lingkungan Hidup Kabupaten Lembata untuk administrasi dinas, presensi, anggaran, dan pengaduan masyarakat.",
+		"metaDescription": "DigiLH adalah platform tata kelola terpadu Dinas Lingkungan Hidup Kabupaten Lembata untuk administrasi dinas, presensi, anggaran, dan pengaduan masyarakat.",
+		"nameDescription": "DigiLH (Digitalisasi Integrasi Tata Kelola Lingkungan Hidup)",
+		"ogDescription": "Platform resmi terpadu Dinas Lingkungan Hidup Kabupaten Lembata untuk tata kelola administrasi kedinasan, pelestarian lingkungan, dan pelayanan publik.",
+		"ogImageUrl": "/images/logo/og-image.png"
+	},
+
+	"siteSection": {
+		"heroBadge": "Portal Resmi",
+		"aboutBadge": "Profil Instansi",
+		"aboutAddressTitle": "Alamat Resmi Kantor",
+		"aboutVisionTitle": "Visi Bupati Lembata",
+		"aboutMisiTitle": "Misi Bupati Lembata",
+		"featuresBadge": "Struktur Organisasi Pelayanan",
+		"featuresTitle": "Struktur & Tata Kelola Lingkungan",
+		"featuresDescription": "Struktur unit kerja kedinasan dalam penyelenggaraan pelayanan dan perlindungan lingkungan hidup.",
+		"statsBadge": "Transparansi Kinerja Lingkungan",
+		"statsTitle": "Lingkungan Hidup dalam Data",
+		"statsDescription": "Pemantauan berkala indikator kinerja mutu lingkungan hidup, kebersihan udara, dan pengelolaan persampahan.",
+		"newsBadge": "Kabar & Kegiatan Lapangan",
+		"newsTitle": "Berita dan Publikasi",
+		"newsDescription": "Publikasi resmi program aksi lapangan, sosialisasi pelestarian alam, dan agenda kedinasan terbaru.",
+		"activitiesBadge": "Program & Kegiatan",
+		"activitiesTitle": "Agenda & Program Prioritas",
+		"activitiesDescription": "Fokus kebijakan strategis dalam pengelolaan persampahan, konservasi alam, dan edukasi pelestarian lingkungan.",
+		"servicesBadge": "Katalog Layanan Publik",
+		"servicesTitle": "Layanan Dinas Lingkungan Hidup",
+		"servicesDescription": "Standar pelayanan terpadu perizinan lingkungan, persampahan, dan pengujian mutu lingkungan.",
+		"documentsBadge": "Keterbukaan Informasi Publik",
+		"documentsTitle": "Dokumen & Informasi Publik",
+		"documentsDescription": "Akses terbuka pengunduhan dokumen regulasi daerah, standar operasional prosedur, formulir izin, dan laporan kinerja.",
+		"faqBadge": "Pusat Bantuan & Edukasi Publik",
+		"faqTitle": "Pertanyaan yang Sering Diajukan",
+		"faqDescription": "Temukan jawaban cepat seputar tata cara pengaduan, izin lingkungan, dan operasional kebersihan."
+	},
+	"imageRemotePatterns": [
+		{ "protocol": "https", "hostname": "images.lingkungan.web.id" },
+		{ "protocol": "https", "hostname": "digilh.test", "pathname": "/storage/**" },
+		{ "protocol": "https", "hostname": "demo.lingkungan.web.id", "pathname": "/storage/**" }
+	]
+}

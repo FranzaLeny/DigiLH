@@ -1,0 +1,27 @@
+services:
+  nextjs:
+    image: node:24-alpine
+    container_name: digilh-web
+    restart: "no"
+    ports:
+      - "3000:3000"
+    working_dir: /app
+    volumes:
+      - .:/app
+      - digilh_web_node_modules:/app/node_modules
+    command: sh -c "npm install && npm run dev"
+    environment:
+      - NODE_ENV=development
+    env_file:
+      - .env
+      - .env.local
+    networks:
+      - web_network
+
+volumes:
+  digilh_web_node_modules:
+
+
+networks:
+  web_network:
+    external: true

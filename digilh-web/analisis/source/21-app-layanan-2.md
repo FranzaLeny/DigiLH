@@ -1,0 +1,49 @@
+# Analisis Kode: App Router (Layanan: Kinerja, Pengaduan, Program, Publik)
+
+> **Panduan**: Ikuti prosedur di [00-panduan-eksekusi.md](./00-panduan-eksekusi.md).  
+> **Cakupan**: (protected)/layanan/{kinerja,pengaduan,program,publik}.  
+> **Catatan**: Simpan file ini segera setelah selesai menganalisis 1 file kode untuk mencegah hilangnya progress jika terjadi gangguan koneksi/jaringan.
+
+| File                                                                                                                                        | Status      | Commit ID | Waktu            | Review Rules   | Potensi Bugs |
+| ------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | --------- | ---------------- | -------------- | ------------ |
+| [Page Layanan Kinerja Confirm](../../src/app/(protected)/layanan/kinerja/[kinerjaId]/confirm/[action]/page.tsx)                             | [x] Selesai | f124051   | 2026-12-06 19:30 | Sesuai standar | Aman         |
+| [Page Kinerja Edit](../../src/app/(protected)/layanan/kinerja/[kinerjaId]/edit/page.tsx)                                                    | [x] Selesai | f124051   | 2026-12-06 19:20 | Sesuai standar | Aman         |
+| [Page Kinerja View](../../src/app/(protected)/layanan/kinerja/[kinerjaId]/view/page.tsx)                                                    | [x] Selesai | f124051   | 2026-12-06 19:20 | Sesuai standar | Aman         |
+| [Modal Layanan Kinerja Confirm](../../src/app/(protected)/layanan/kinerja/@modal/(..)kinerja/[kinerjaId]/confirm/[action]/page.tsx)         | [x] Selesai | f124051   | 2026-12-06 19:30 | Sesuai standar | Aman         |
+| [Modal Kinerja Edit](../../src/app/(protected)/layanan/kinerja/@modal/(..)kinerja/[kinerjaId]/edit/page.tsx)                                | [x] Selesai | f124051   | 2026-12-06 19:30 | Sesuai standar | Aman         |
+| [Modal Kinerja View](../../src/app/(protected)/layanan/kinerja/@modal/(..)kinerja/[kinerjaId]/view/page.tsx)                                | [x] Selesai | f124051   | 2026-12-06 19:30 | Sesuai standar | Aman         |
+| [Modal Kinerja Create](../../src/app/(protected)/layanan/kinerja/@modal/(..)kinerja/create/page.tsx)                                        | [x] Selesai | f124051   | 2026-12-06 19:30 | Sesuai standar | Aman         |
+| [Modal Default Kinerja](../../src/app/(protected)/layanan/kinerja/@modal/default.tsx)                                                       | [x] Selesai | f124051   | 2026-12-06 19:20 | Sesuai standar | Aman         |
+| [Page Kinerja Create](../../src/app/(protected)/layanan/kinerja/create/page.tsx)                                                            | [x] Selesai | f124051   | 2026-12-06 19:20 | Sesuai standar | Aman         |
+| [Layout Kinerja](../../src/app/(protected)/layanan/kinerja/layout.tsx)                                                                      | [x] Selesai | f124051   | 2026-12-06 19:20 | Sesuai standar | Aman         |
+| [Page Kinerja](../../src/app/(protected)/layanan/kinerja/page.tsx)                                                                          | [x] Selesai | f124051   | 2026-12-06 19:20 | Sesuai standar | Aman         |
+| [Page Layanan Pengaduan Confirm](../../src/app/(protected)/layanan/pengaduan/[pengaduanId]/confirm/[action]/page.tsx)                       | [x] Selesai | f124051   | 2026-12-06 19:30 | Sesuai standar | Aman         |
+| [Page Pengaduan Edit](../../src/app/(protected)/layanan/pengaduan/[pengaduanId]/edit/page.tsx)                                              | [x] Selesai | f124051   | 2026-12-06 19:20 | Sesuai standar | Aman         |
+| [Page Pengaduan View](../../src/app/(protected)/layanan/pengaduan/[pengaduanId]/view/page.tsx)                                              | [x] Selesai | f124051   | 2026-12-06 19:20 | Sesuai standar | Aman         |
+| [Modal Layanan Pengaduan Confirm](../../src/app/(protected)/layanan/pengaduan/@modal/(..)pengaduan/[pengaduanId]/confirm/[action]/page.tsx) | [x] Selesai | f124051   | 2026-12-06 19:30 | Sesuai standar | Aman         |
+| [Modal Default Pengaduan](../../src/app/(protected)/layanan/pengaduan/@modal/default.tsx)                                                   | [x] Selesai | f124051   | 2026-12-06 19:20 | Sesuai standar | Aman         |
+| [Page Pengaduan Create](../../src/app/(protected)/layanan/pengaduan/create/page.tsx)                                                        | [x] Selesai | f124051   | 2026-12-06 19:20 | Sesuai standar | Aman         |
+| [Layout Pengaduan](../../src/app/(protected)/layanan/pengaduan/layout.tsx)                                                                  | [x] Selesai | f124051   | 2026-12-06 19:20 | Sesuai standar | Aman         |
+| [Page Pengaduan](../../src/app/(protected)/layanan/pengaduan/page.tsx)                                                                      | [x] Selesai | f124051   | 2026-12-06 19:20 | Sesuai standar | Aman         |
+| [Page Layanan Program Confirm](../../src/app/(protected)/layanan/program/[programId]/confirm/[action]/page.tsx)                             | [x] Selesai | f124051   | 2026-12-06 19:30 | Sesuai standar | Aman         |
+| [Page Program Edit](../../src/app/(protected)/layanan/program/[programId]/edit/page.tsx)                                                    | [x] Selesai | f124051   | 2026-12-06 19:20 | Sesuai standar | Aman         |
+| [Page Program View](../../src/app/(protected)/layanan/program/[programId]/view/page.tsx)                                                    | [x] Selesai | f124051   | 2026-12-06 19:20 | Sesuai standar | Aman         |
+| [Modal Layanan Program Confirm](../../src/app/(protected)/layanan/program/@modal/(..)program/[programId]/confirm/[action]/page.tsx)         | [x] Selesai | f124051   | 2026-12-06 19:30 | Sesuai standar | Aman         |
+| [Modal Program Edit](../../src/app/(protected)/layanan/program/@modal/(..)program/[programId]/edit/page.tsx)                                | [x] Selesai | f124051   | 2026-12-06 19:30 | Sesuai standar | Aman         |
+| [Modal Program View](../../src/app/(protected)/layanan/program/@modal/(..)program/[programId]/view/page.tsx)                                | [x] Selesai | f124051   | 2026-12-06 19:30 | Sesuai standar | Aman         |
+| [Modal Program Create](../../src/app/(protected)/layanan/program/@modal/(..)program/create/page.tsx)                                        | [x] Selesai | f124051   | 2026-12-06 19:30 | Sesuai standar | Aman         |
+| [Modal Default Program](../../src/app/(protected)/layanan/program/@modal/default.tsx)                                                       | [x] Selesai | f124051   | 2026-12-06 19:20 | Sesuai standar | Aman         |
+| [Page Program Create](../../src/app/(protected)/layanan/program/create/page.tsx)                                                            | [x] Selesai | f124051   | 2026-12-06 19:20 | Sesuai standar | Aman         |
+| [Layout Program](../../src/app/(protected)/layanan/program/layout.tsx)                                                                      | [x] Selesai | f124051   | 2026-12-06 19:20 | Sesuai standar | Aman         |
+| [Page Program](../../src/app/(protected)/layanan/program/page.tsx)                                                                          | [x] Selesai | f124051   | 2026-12-06 19:20 | Sesuai standar | Aman         |
+| [Page Layanan Publik Confirm](../../src/app/(protected)/layanan/publik/[layananPublikId]/confirm/[action]/page.tsx)                         | [x] Selesai | f124051   | 2026-12-06 19:30 | Sesuai standar | Aman         |
+| [Page Layanan Publik Edit](../../src/app/(protected)/layanan/publik/[layananPublikId]/edit/page.tsx)                                        | [x] Selesai | f124051   | 2026-12-06 19:20 | Sesuai standar | Aman         |
+| [Page Layanan Publik View](../../src/app/(protected)/layanan/publik/[layananPublikId]/view/page.tsx)                                        | [x] Selesai | f124051   | 2026-12-06 19:20 | Sesuai standar | Aman         |
+| [Modal Layanan Publik Confirm](../../src/app/(protected)/layanan/publik/@modal/(..)publik/[layananPublikId]/confirm/[action]/page.tsx)      | [x] Selesai | f124051   | 2026-12-06 19:30 | Sesuai standar | Aman         |
+| [Modal Layanan Publik Edit](../../src/app/(protected)/layanan/publik/@modal/(..)publik/[layananPublikId]/edit/page.tsx)                     | [x] Selesai | f124051   | 2026-12-06 19:30 | Sesuai standar | Aman         |
+| [Modal Layanan Publik View](../../src/app/(protected)/layanan/publik/@modal/(..)publik/[layananPublikId]/view/page.tsx)                     | [x] Selesai | f124051   | 2026-12-06 19:30 | Sesuai standar | Aman         |
+| [Modal Layanan Publik Create](../../src/app/(protected)/layanan/publik/@modal/(..)publik/create/page.tsx)                                   | [x] Selesai | f124051   | 2026-12-06 19:30 | Sesuai standar | Aman         |
+| [Modal Default Layanan Publik](../../src/app/(protected)/layanan/publik/@modal/default.tsx)                                                 | [x] Selesai | f124051   | 2026-12-06 19:20 | Sesuai standar | Aman         |
+| [Page Layanan Publik Create](../../src/app/(protected)/layanan/publik/create/page.tsx)                                                      | [x] Selesai | f124051   | 2026-12-06 19:20 | Sesuai standar | Aman         |
+| [Layout Layanan Publik](../../src/app/(protected)/layanan/publik/layout.tsx)                                                                | [x] Selesai | f124051   | 2026-12-06 19:20 | Sesuai standar | Aman         |
+| [Page Layanan Publik](../../src/app/(protected)/layanan/publik/page.tsx)                                                                    | [x] Selesai | f124051   | 2026-12-06 19:20 | Sesuai standar | Aman         |

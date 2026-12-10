@@ -1,0 +1,59 @@
+'use server';
+
+import { cookies } from 'next/headers';
+
+import { apiGet } from '@/shared/lib/api-client';
+import {
+	deleteFileR2,
+	presignedPutUrlR2,
+	type R2PresignedPutUrlsParams
+} from '@/shared/lib/aws-sdk';
+import { cleanStorageKey } from '@/shared/utils/storage';
+import type { AuthSession, AuthUser } from './types';
+
+export const getUploadAvatarUrl = async (
+	params: Omit<R2PresignedPutUrlsParams<'profile'>, 'entity'>
+) => {
+	try {
+		return await presignedPutUrlR2({ entity: 'profile', type: params.type, data: params.data });
+	} catch {
+		return null;
+	}
+};
+
+export const deleteAvatar = async (key: string) => {
+	try {
+		return await deleteFileR2(cleanStorageKey(key));
+	} catch {
+		return null;
+	}
+};
+
+export const getServerSession = async () => {
+	try {
+		const nextCookie = await cookies();
+		const sessionTokenName = process.env.SESSION_TOKEN_NAME || '';
+		const cookieStore = nextCookie.getAll();
+		let token = '';
+		cookieStore.forEach((cookie) => {
+			const isTokenName = !!sessionTokenName && cookie.name.includes(sessionTokenName);
+
+			if (isTokenName && cookie.value?.trim()) {
+				token = cookie.value;
+				return;
+			}
+		});
+		if (token === '') {
+			return null;
+		}
+
+		const res = await apiGet<{ session: AuthSession | undefined; user: AuthUser | undefined } | null>(
+			'/auth/get-session',
+			{ headers: { Authorization: `bearer ${token}` } }
+		);
+
+		return res;
+	} catch {
+		return null;
+	}
+};

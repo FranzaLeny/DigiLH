@@ -1,0 +1,96 @@
+# ==============================================================================
+# DigiLH Monorepo — Root .gitignore
+# ==============================================================================
+
+# 1. Dependencies & Package Managers
+**/node_modules/
+**/.pnp
+**/.pnp.*
+**/.yarn/*
+!**/.yarn/patches
+!**/.yarn/plugins
+!**/.yarn/releases
+!**/.yarn/versions
+
+# 2. Build Outputs & Caches
+digilh-api/dist/
+digilh-api/.dist/
+digilh-web/.next/
+digilh-web/out/
+digilh-web/build/
+digilh-web/next-env.d.ts
+digilh-sync/out/
+digilh-sync/dist/
+digilh-sync/.build/
+digilh-sync/analyze
+digilh-sync/tsconfig.dev.json
+digilh-mobile/build/
+digilh-mobile/.dart_tool/
+digilh-mobile/.flutter-plugins-dependencies
+digilh-mobile/.pub-cache/
+digilh-mobile/.pub/
+digilh-mobile/**/doc/api/
+digilh-mobile/**/ios/Flutter/.last_build_id
+digilh-mobile/android/app/debug/
+digilh-mobile/android/app/profile/
+digilh-mobile/android/app/release/
+digilh-mobile/app.*.symbols
+digilh-mobile/app.*.map.json
+**/*.tsbuildinfo
+
+# 3. Environment Variables, Secrets & Certificates
+.env
+.env*
+!.env.example
+!.env.test
+**/*.pem
+digilh-web/certificates/
+**/*.jks
+**/*.keystore
+digilh-mobile/keystore.txt
+digilh-mobile/android/key.properties
+
+# 4. Vercel Local State
+**/.vercel/
+
+# 5. Local Databases & App Configs
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.db.bak
+*.sqlite
+*.sqlite3
+digilh-sync/settings.json
+digilh-api/scripts/db/backup*
+digilh-api/scripts/db/sync*
+
+# 6. Large Local Binaries (Install via digilh-infra/README.md)
+digilh-infra/caddy.exe
+
+# 7. Testing, Logs & Scratch
+**/coverage/
+**/test_output/
+**/*.junit.xml
+**/logs/
+**/.logs/
+logs*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+**/temp/
+**/notes/
+*.notes.md
+digilh-mobile/docs/screenshoot/
+.claude/
+
+# 8. IDE & OS Artifacts (keep .vscode/ and digilh.code-workspace tracked)
+.idea/
+*.iml
+*.ipr
+*.iws
+.DS_Store
+Thumbs.db
+~$*
+*.swp

@@ -1,0 +1,36 @@
+export const TAHUN_RKA_JADWAL = 3000; //+-4
+export const TAHUN_RKA_SKPD = 3010; //+-4
+export const TAHUN_RKA_KEGIATAN = 3020; //+-4
+export const TAHUN_RKA_PENDAPATAN = 3030; //+-4
+export const TAHUN_RKA_SUB_GIAT = 3040; //+-4
+export const TAHUN_RKA_SUB_GIAT_LOCKED_TEST = 2040; //+-4
+export const TAHUN_RKA_SUB_GIAT_RINCI = 3050; //+-4
+export const TAHUN_RKA_SUB_GIAT_KETERANGAN = 3060; //+-4
+export const TAHUN_RKA_SUB_GIAT_KELOMPOK = 3070; //+-4
+export const TAHUN_RKA_PEMBIAYAAN = 3080; //+-4
+export const TAHUN_AKUN = 3090; //+-4
+export const TAHUN_TAPD = 3100; //+-4
+export const TAHUN_STANDAR_HARGA = 3110; //+-4
+export const TAHUN_SUMBER_DANA = 3120; //+-4
+export const TAHUN_RKA_LAPORAN_SUB_GIAT = 3130; //+-4
+export const TAHUN_RKA_LAPORAN_PENDAPATAN = 3140; //+-4
+export const TAHUN_RKA_BL_SKPD = 3150; //+-4
+export const TAHUN_RKA_LAPORAN_RINGKASAN_SKPD = 3160; //+-4
+
+// SIPD Sync test tahun — 2020..2035 unik per modul agar terisolasi sempurna saat seluruh test suite berjalan bersamaan
+export const TAHUN_SYNC_JADWAL = 2020;
+export const TAHUN_SYNC_RKA_SKPD = 2021;
+export const TAHUN_SYNC_RKA_KEGIATAN = 2022;
+export const TAHUN_SYNC_RKA_SUB_GIAT = 2023;
+export const TAHUN_SYNC_RKA_RINCI = 2024;
+export const TAHUN_SYNC_RKA_RINCI_KEL = 2025;
+export const TAHUN_SYNC_RKA_RINCI_KET = 2026;
+export const TAHUN_SYNC_PEMBIAYAAN = 2027;
+export const TAHUN_SYNC_PENDAPATAN = 2028;
+export const TAHUN_SYNC_DPA_REGISTER = 2029;
+export const TAHUN_SYNC_RAK = 2030;
+export const TAHUN_SYNC_RAK_SKPD = 2031;
+export const TAHUN_SYNC_SPJ = 2032;
+export const TAHUN_SYNC_AKUN = 2033;
+export const TAHUN_SYNC_STANDAR_HARGA = 2034;
+export const TAHUN_SYNC_SUMBER_DANA = 2035;
