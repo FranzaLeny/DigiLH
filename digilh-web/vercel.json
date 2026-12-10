@@ -1,5 +1,9 @@
 {
 	"$schema": "https://openapi.vercel.sh/vercel.json",
+	"framework": "nextjs",
 	"bunVersion": "1.4.4",
+	"installCommand": "bun install",
+	"buildCommand": "bun run build",
+	"regions": ["sin1"],
 	"ignoreCommand": "sh -c 'BASE=\"${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}\"; git rev-parse --verify \"$BASE\" >/dev/null 2>&1 || exit 1; git diff --quiet \"$BASE\" \"${VERCEL_GIT_COMMIT_SHA:-HEAD}\" -- . \":!README.md\" \":!AGENTS.md\" \":!CONTRIBUTING.md\" \":!.agents\" \":!.vscode\"'"
 }
