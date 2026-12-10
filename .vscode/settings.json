@@ -32,5 +32,13 @@
 		"digilh-mobile/.dart_tool/**": true,
 		"digilh-api/docs/**": true,
 		"digilh-sync/*.db*": true
-	}
+	},
+	"editor.fontFamily": "'Hack', 'Fira Code', Consolas, monospace",
+	"editor.fontSize": 14,
+	"editor.fontLigatures": true,
+	"editor.fontVariations": true,
+	"editor.stickyScroll.enabled": true,
+	"editor.stickyScroll.maxLineCount": 1,
+	"editor.minimap.enabled": false,
+	"workbench.sideBar.location": "right",
 }

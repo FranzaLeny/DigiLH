@@ -24,7 +24,7 @@ GIT & VERSION CONTROL CONVENTIONS (MONOREPO DIGILH)
 2. PRE-COMMIT AUDIT (MANDATORY)
 
 - Inspect `git status`, `git diff`, and `git diff --staged` before every commit.
-- ZERO TOLERANCE for secrets, credentials, `.env` files, DB connection strings, Android keystores (`*.jks`, `*.keystore`, `key.properties`), SQLite runtime DBs (`*.db`, `digilh_sync.db`), local settings (`digilh-sync/settings.json`), DB dumps (`scripts/db/backup*`, `scripts/db/sync*`), `.vercel/`, or `digilh-infra/caddy.exe` (46.96 MB).
+- ZERO TOLERANCE for secrets, credentials, `.env` files, DB connection strings, Android keystores (`*.jks`, `*.keystore`, `key.properties`), SQLite runtime DBs (`*.db`, `digilh_sync.db`), local settings (`digilh-sync/settings.json`), DB dumps (`scripts/db/backup*`, `scripts/db/sync*`), `.vercel/`, `issues/` (`**/issues/`), or `digilh-infra/caddy.exe` (46.96 MB).
 - Run quality checks for every subfolder touched before committing:
   - `digilh-api`: `bun run check` (+ `bun test` where DB available)
   - `digilh-web`: `bun run check` + `bun run build`

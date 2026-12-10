@@ -41,7 +41,7 @@ Workspace monorepo terpadu untuk seluruh aplikasi **DigiLH (Digitalisasi Integra
 | `digilh-mobile/` | Aplikasi Presensi Pegawai (Geofencing & Selfie) | Flutter (`digilh_mobile`), Riverpod, GoRouter, Dio, SQLite | [digilh-mobile/README.md](digilh-mobile/README.md) |
 | `digilh-sync/` | Aplikasi Desktop Scraper, Staging & Sinkronisasi SIPD | Electron 45, React 19, Vite, `@libsql/client`, Drizzle | [digilh-sync/README.md](digilh-sync/README.md) |
 | `digilh-infra/` | Reverse proxy lokal (`digilh.local`) & panduan Caddy | Caddy `v2.10+`, [Caddyfile](digilh-infra/Caddyfile) | [digilh-infra/README.md](digilh-infra/README.md) |
-| `issues/` | Daftar backlog & catatan teknis tunggal lintas proyek | Markdown terpusat | [issues/](issues/) |
+| `issues/` | Daftar backlog & catatan teknis lokal lintas proyek (gitignored) | Markdown lokal terpusat | — |
 
 ---
 
@@ -123,8 +123,8 @@ Status implementasi ditandai dengan:
 | Scraper & Staging SIPD-RI: Tahapan, Bidang Urusan, Akun, Sumber Dana, Satuan, Standar Harga, SKPD | ✅ | Tersimpan di SQLite lokal (`digilh_sync.db`) |
 | Scraper & Staging SIPD-RI: RKA Pendapatan, RKA Sub Kegiatan, RKA Rincian Belanja | ✅ | Tersimpan di SQLite lokal |
 | Scraper & Staging SIPD-RI: Master Lokasi, Setup Unit/Jadwal, RKA SKPD, RKA Kegiatan, Metadata Sub Kegiatan, Subs/Ket Rinci, Pembiayaan, Laporan RKA | 📅 | Belum diimplementasikan |
-| Scraper & Staging SIPD-Peta: `stgPetaJadwal`, `stgPetaSkpd`, `stgPetaDpa`, `stgPetaRak`, `stgPetaSpj` | 📅 | Lihat spesifikasi di [issues/sync-todo-list-peta.md](issues/sync-todo-list-peta.md) |
-| Comparator Engine, Push Sync Engine ke DigiLH API, Log Audit (`sync_log`), Diff Viewer UI, Flag Delete/Force Sync | 📅 | Lihat [issues/sync-todo-list.md](issues/sync-todo-list.md) & perbaikan 2 error `tsc` (`sub-giat-output.ts`, `sub-giat-tag.ts`) |
+| Scraper & Staging SIPD-Peta: `stgPetaJadwal`, `stgPetaSkpd`, `stgPetaDpa`, `stgPetaRak`, `stgPetaSpj` | 📅 | Spesifikasi staging SIPD-Peta (catatan lokal `issues/sync-todo-list-peta.md`) |
+| Comparator Engine, Push Sync Engine ke DigiLH API, Log Audit (`sync_log`), Diff Viewer UI, Flag Delete/Force Sync | 📅 | Fitur sinkronisasi lanjutan (`issues/sync-todo-list.md`) & perbaikan 2 error `tsc` (`sub-giat-output.ts`, `sub-giat-tag.ts`) |
 
 ### 8. Backlog Teknis Lintas Platform
 

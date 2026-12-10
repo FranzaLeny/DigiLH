@@ -2,7 +2,7 @@ DIGILH MONOREPO — AI AGENT & WORKSPACE GUIDE
 
 1. WORKSPACE MAP
 
-- Monorepo Root: `.` (README global: `README.md`, daftar issue tunggal: `issues/`)
+- Monorepo Root: `.` (README global: `README.md`, daftar issue lokal/gitignored: `issues/`)
 - `digilh-api/`: Backend REST API (Bun `1.4.4`, Hono, Drizzle ORM, PostgreSQL 18, Biome `2.6.7`) -> Baca `digilh-api/AGENTS.md` & `digilh-api/.agents/rules/`
 - `digilh-web/`: Portal Web & Admin Dashboard (Bun `1.4.4`, Next.js 16, React 19, Tailwind CSS v4, Shadcn UI, Biome `2.6.10`) -> Baca `digilh-web/AGENTS.md` & `digilh-web/.agents/rules/`
 - `digilh-mobile/`: Aplikasi Presensi Android (Flutter `stable`, Riverpod, GoRouter, Dio, `sqflite`) -> Baca `digilh-mobile/AGENTS.md` & `digilh-mobile/.agents/rules/`
@@ -14,7 +14,7 @@ DIGILH MONOREPO — AI AGENT & WORKSPACE GUIDE
 - `.agents/rules/language.rules.md` — Kebijakan Bahasa Indonesia & integritas identifier kode
 - `.agents/rules/git-conventions.rules.md` — Proteksi `main` (nol commit langsung), wajib branch baru → PR ke `dev`, dan hanya `dev` → PR ke `main`
 - `.agents/rules/monorepo-boundaries.rules.md` — Isolasi antar aplikasi & koordinasi kontrak lintas proyek
-- `.agents/rules/issues-and-planning.rules.md` — Aturan penulisan rencana/backlog pada 1 folder tunggal `/issues/` di root
+- `.agents/rules/issues-and-planning.rules.md` — Satu-satunya standar global penulisan issues & rencana teknis lintas aplikasi pada folder lokal `/issues/` (gitignored)
 
 3. CROSS-APP CONTRACT MANDATES
 
