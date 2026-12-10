@@ -5,5 +5,6 @@
 	"installCommand": "bun install",
 	"buildCommand": "bun run build",
 	"regions": ["sin1"],
-	"ignoreCommand": "sh -c 'BASE=\"${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}\"; git rev-parse --verify \"$BASE\" >/dev/null 2>&1 || exit 1; git diff --quiet \"$BASE\" \"${VERCEL_GIT_COMMIT_SHA:-HEAD}\" -- . \":!README.md\" \":!AGENTS.md\" \":!CONTRIBUTING.md\" \":!.agents\" \":!.vscode\"'"
+	"git": { "deploymentEnabled": { "*": false, "**/*": false, "main": true, "dev": true } },
+	"ignoreCommand": "sh -c 'if [ \"$VERCEL_GIT_COMMIT_REF\" != \"main\" ] && [ \"$VERCEL_GIT_COMMIT_REF\" != \"dev\" ]; then exit 0; fi; BASE=\"${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}\"; git rev-parse --verify \"$BASE\" >/dev/null 2>&1 || exit 1; git diff --quiet \"$BASE\" \"${VERCEL_GIT_COMMIT_SHA:-HEAD}\" -- . \":!README.md\" \":!AGENTS.md\" \":!CONTRIBUTING.md\" \":!.agents\" \":!.vscode\"'"
 }

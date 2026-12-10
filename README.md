@@ -185,7 +185,7 @@ bun run test:mobile    # Unit test digilh-mobile
   2. Seluruh branch fitur boleh membuat **Pull Request ke `dev`**.
   3. **Hanya branch `dev` yang diizinkan membuat Pull Request ke `main`** (dijaga otomatis oleh `pr-router.yml` & `CI Gate`).
 - **CI/CD GitHub Actions (`.github/workflows/pr-router.yml`)**: Hanya berjalan saat ada PR atau merge ke `dev` / `main`. Hanya check milik folder yang berubah yang dieksekusi, lalu divalidasi oleh job `CI Gate` (`ci-gate`).
-- **Deploy Vercel Terpisah**: `digilh-api` dan `digilh-web` masing-masing terhubung sebagai project Vercel terpisah dengan `Root Directory` masing-masing dan `ignoreCommand` sehingga build Vercel produksi hanya berjalan ketika folder runtime proyek tersebut berubah di `main`.
+- **Deploy Vercel Terpisah**: `digilh-api` dan `digilh-web` masing-masing terhubung sebagai project Vercel terpisah dengan `Root Directory` masing-masing, `git.deploymentEnabled` (hanya `dev` untuk Preview dan `main` untuk Production), serta `ignoreCommand` sehingga build Vercel hanya berjalan ketika folder runtime proyek tersebut berubah di `dev` atau `main`.
 
 ---
 
