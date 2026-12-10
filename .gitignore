@@ -84,6 +84,7 @@ yarn-error.log*
 *.notes.md
 digilh-mobile/docs/screenshoot/
 .claude/
+**/issues/
 
 # 8. IDE & OS Artifacts (keep .vscode/ and digilh.code-workspace tracked)
 .idea/

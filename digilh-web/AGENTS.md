@@ -14,7 +14,7 @@ FRONTEND AGENT RULES (DigiLH Frontend)
 - [Data Fetching](./.agents/rules/data-fetching.md)
 - [Error Handling](./.agents/rules/error-handling.md)
 - [RBAC & Permissions](./.agents/rules/rbac-permissions.md)
-- [Issues & Planning (Web Format)](./.agents/rules/issues-or-plan.rules.md)
+- [Global Issues & Planning](../.agents/rules/issues-and-planning.rules.md)
 
 2. STACK REFERENCE
 

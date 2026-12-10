@@ -12,7 +12,6 @@ DIGILH API - AGENT RULES & ARCHITECTURE GUIDE
 - Security: .agents/rules/security.rules.md
 - API Docs (MD): .agents/rules/api-docs.rules.md
 - OpenAPI (JSON): .agents/rules/openapi.rules.md
-- Issues & Planning (API Format): .agents/rules/issues.rules.md (file saved in root ../issues/api-*.md)
 
 2. CORE ARCHITECTURE MANDATES
 
