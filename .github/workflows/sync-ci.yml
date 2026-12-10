@@ -27,6 +27,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Prepare settings.json from template
+        run: cp settings.example.json settings.json
+
       - name: Run Biome Check
         run: npx biome check .
 
