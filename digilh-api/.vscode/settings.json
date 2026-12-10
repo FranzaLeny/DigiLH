@@ -2,7 +2,6 @@
 	// ==============================================================================
 	// VS CODE WORKSPACE SETTINGS (DigiLH API)
 	// ==============================================================================
-
 	// ------------------------------------------------------------------------------
 	// 1. EDITOR APPEARANCE & STYLING
 	// ------------------------------------------------------------------------------
@@ -12,7 +11,9 @@
 	"editor.fontVariations": true,
 	"editor.stickyScroll.enabled": true,
 	"editor.stickyScroll.maxLineCount": 1,
-
+	"editor.minimap.enabled": false,
+	"workbench.sideBar.location": "right",
+	"editor.wrappingIndent": "same",
 	// ------------------------------------------------------------------------------
 	// 2. FORMATTING & CODE QUALITY
 	// ------------------------------------------------------------------------------
@@ -23,28 +24,36 @@
 		"source.organizeImports.biome": "explicit",
 		"source.fixAll.biome": "explicit"
 	},
-
 	// ------------------------------------------------------------------------------
 	// 3. LANGUAGE OVERRIDES
 	// ------------------------------------------------------------------------------
-	"[typescript]": { "editor.defaultFormatter": "biomejs.biome" },
-	"[html]": { "editor.defaultFormatter": "vscode.html-language-features" },
-
+	"[typescript]": {
+		"editor.defaultFormatter": "biomejs.biome"
+	},
+	"[html]": {
+		"editor.defaultFormatter": "vscode.html-language-features"
+	},
 	// ------------------------------------------------------------------------------
 	// 4. INTELLISENSE & SUGGESTIONS
 	// ------------------------------------------------------------------------------
-	"editor.quickSuggestions": { "comments": "off", "other": "inline", "strings": "off" },
+	"editor.quickSuggestions": {
+		"comments": "off",
+		"other": "inline",
+		"strings": "off"
+	},
 	"editor.suggestOnTriggerCharacters": false,
 	"editor.parameterHints.enabled": false,
 	"editor.inlineSuggest.enabled": true,
 	"editor.acceptSuggestionOnEnter": "off",
 	"editor.suggest.showWords": false,
-
 	// ------------------------------------------------------------------------------
 	// 5. FILE & WATCHER EXCLUSIONS
 	// ------------------------------------------------------------------------------
 	"files.eol": "\n",
-	"files.exclude": { "**/.git": false, "**/node_modules": false },
+	"files.exclude": {
+		"**/.git": false,
+		"**/node_modules": false
+	},
 	"search.exclude": {
 		"**/node_modules": true,
 		"**/.dist": true,
@@ -69,7 +78,6 @@
 		"env-*": true,
 		"**/db/constants": true
 	},
-
 	// ------------------------------------------------------------------------------
 	// 6. EXPLORER & TERMINAL CONFIGURATIONS
 	// ------------------------------------------------------------------------------
@@ -77,11 +85,12 @@
 	"explorer.sortOrderLexicographicOptions": "unicode",
 	"debug.console.fontFamily": "'Hack', Consolas, monospace",
 	"terminal.integrated.fontFamily": "'Hack', Consolas, monospace",
-
 	// ------------------------------------------------------------------------------
 	// 7. JAVASCRIPT & TYPESCRIPT SERVER
 	// ------------------------------------------------------------------------------
 	"js/ts.tsserver.maxMemory": 2048,
 	"js/ts.hover.maximumLength": 40000,
-	"[json]": { "editor.defaultFormatter": "vscode.json-language-features" }
+	"[json]": {
+		"editor.defaultFormatter": "vscode.json-language-features"
+	}
 }

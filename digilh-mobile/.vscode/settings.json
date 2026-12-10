@@ -1,4 +1,13 @@
 {
+  "editor.fontFamily": "'Hack', 'Fira Code', Consolas, monospace",
+  "editor.fontSize": 14,
+  "editor.fontLigatures": true,
+  "editor.fontVariations": true,
+  "editor.stickyScroll.enabled": true,
+  "editor.stickyScroll.maxLineCount": 1,
+  "editor.minimap.enabled": false,
+  "workbench.sideBar.location": "right",
+  "editor.wrappingIndent": "same",
   "editor.formatOnSave": true,
   "editor.codeActionsOnSave": {
     "source.fixAll": "explicit",
