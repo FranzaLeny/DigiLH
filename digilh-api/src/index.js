@@ -75,8 +75,6 @@ app.get('/sitemap.xml', (c) => {
 	});
 });
 
-app.get('/openapi.json', (c) => c.json(openApiDoc));
-
 app.get('/', (c) => {
 	const apiTitle = openApiDoc.info?.title || 'DigiLH API';
 	const apiVersion = openApiDoc.info?.version || '1.0.0';
@@ -144,7 +142,7 @@ app.get('/', (c) => {
     </noscript>
     <script
       id="api-reference"
-      data-url="/api/openapi.json"
+      data-url="/openapi.json"
       data-configuration="${escapeHtml(scalarConfig)}"></script>
     <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference"></script>
   </body>
