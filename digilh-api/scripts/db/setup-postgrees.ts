@@ -7,20 +7,48 @@ dotenv.config();
 const DB_URL_DEFAULT = process.env.DB_URL_DEFAULT;
 const DB_URL = process.env.DB_URL;
 const DB_URL_TEST = process.env.DB_URL_TEST;
-const DB_URL_NEON = process.env.DB_URL_NEON;
+
+const isManagedCloudUrl = (url: string): boolean => {
+	const lower = url.toLowerCase();
+	return lower.includes('neon.tech') || lower.includes('db.prisma.io');
+};
 
 export const runSetup = async (): Promise<void> => {
 	const args = process.argv.slice(2);
 	const targetArg = args.find((arg) => arg.startsWith('--target='));
-	const target = targetArg ? targetArg.split('=')[1] : 'all-local';
+	const isForceArg = args.includes('--push');
+	const defaultTarget = process.env.NODE_ENV === 'test' ? 'test' : '';
+	const target = targetArg ? targetArg.split('=')[1] : defaultTarget;
 
 	const onlyTriggers = args.includes('--only-triggers');
-	const pushSchema = !onlyTriggers;
+	const schema: 'push' | 'migrate' | 'none' = onlyTriggers
+		? 'none'
+		: isForceArg
+			? 'push'
+			: 'migrate';
 
 	console.info('\n=============================================================');
 	console.info('🚀 Database Initialization (Extensions, Constraints & Slugs)');
-	console.info(`   Target: ${target} | Push Schema: ${pushSchema}`);
+	console.info(`   Target: ${target} |  Schema: ${schema}`);
 	console.info('=============================================================\n');
+
+	const setupPrimaryDb = async (url: string): Promise<void> => {
+		const isCloud = isManagedCloudUrl(url);
+		if (!isCloud && !DB_URL_DEFAULT) {
+			console.error('❌ Error: DB_URL_DEFAULT belum disetel di variabel lingkungan (.env)!');
+			process.exit(1);
+		}
+		console.info(
+			isCloud
+				? '▶ Menyiapkan Database Cloud (Managed)...'
+				: '▶ Menyiapkan Database Development (Local)...'
+		);
+		await setupDatabaseByUrl(url, {
+			schema,
+			createDbIfNotExists: !isCloud,
+			defaultDbUrl: isCloud ? undefined : DB_URL_DEFAULT
+		});
+	};
 
 	if (target === 'test') {
 		if (!DB_URL_TEST) {
@@ -33,7 +61,7 @@ export const runSetup = async (): Promise<void> => {
 		}
 		console.info('▶ Menyiapkan Database Testing (Local)...');
 		await setupDatabaseByUrl(DB_URL_TEST, {
-			pushSchema,
+			schema,
 			createDbIfNotExists: true,
 			defaultDbUrl: DB_URL_DEFAULT
 		});
@@ -42,87 +70,10 @@ export const runSetup = async (): Promise<void> => {
 			console.error('❌ Error: DB_URL belum disetel di variabel lingkungan (.env)!');
 			process.exit(1);
 		}
-		if (!DB_URL_DEFAULT) {
-			console.error('❌ Error: DB_URL_DEFAULT belum disetel di variabel lingkungan (.env)!');
-			process.exit(1);
-		}
-		console.info('▶ Menyiapkan Database Development (Local)...');
-		await setupDatabaseByUrl(DB_URL, {
-			pushSchema,
-			createDbIfNotExists: true,
-			defaultDbUrl: DB_URL_DEFAULT
-		});
-	} else if (target === 'neon') {
-		if (!DB_URL_NEON?.toLowerCase().includes('neon')) {
-			console.error(
-				'❌ Error: DB_URL_NEON belum disetel atau bukan URL Neon (harus mengandung "neon")!'
-			);
-			process.exit(1);
-		}
-		console.info('▶ Menyiapkan Database Cloud (Neon)...');
-		await setupDatabaseByUrl(DB_URL_NEON, { pushSchema, createDbIfNotExists: false });
-	} else if (target === 'all') {
-		if (!DB_URL) {
-			console.error('❌ Error: DB_URL belum disetel di variabel lingkungan (.env)!');
-			process.exit(1);
-		}
-		if (!DB_URL_TEST) {
-			console.error('❌ Error: DB_URL_TEST belum disetel di variabel lingkungan (.env)!');
-			process.exit(1);
-		}
-		if (!DB_URL_DEFAULT) {
-			console.error('❌ Error: DB_URL_DEFAULT belum disetel di variabel lingkungan (.env)!');
-			process.exit(1);
-		}
-		console.info('▶ Menyiapkan Database Development (Local)...');
-		await setupDatabaseByUrl(DB_URL, {
-			pushSchema,
-			createDbIfNotExists: true,
-			defaultDbUrl: DB_URL_DEFAULT
-		});
-
-		console.info('\n▶ Menyiapkan Database Testing (Local)...');
-		await setupDatabaseByUrl(DB_URL_TEST, {
-			pushSchema,
-			createDbIfNotExists: true,
-			defaultDbUrl: DB_URL_DEFAULT
-		});
-
-		if (DB_URL_NEON) {
-			if (!DB_URL_NEON.toLowerCase().includes('neon')) {
-				console.error('❌ Error: DB_URL_NEON bukan URL Neon (harus mengandung "neon")!');
-				process.exit(1);
-			}
-			console.info('\n▶ Menyiapkan Database Cloud (Neon)...');
-			await setupDatabaseByUrl(DB_URL_NEON, { pushSchema, createDbIfNotExists: false });
-		}
+		await setupPrimaryDb(DB_URL);
 	} else {
-		// Default: all-local (dev dan test)
-		if (!DB_URL) {
-			console.error('❌ Error: DB_URL belum disetel di variabel lingkungan (.env)!');
-			process.exit(1);
-		}
-		if (!DB_URL_TEST) {
-			console.error('❌ Error: DB_URL_TEST belum disetel di variabel lingkungan (.env)!');
-			process.exit(1);
-		}
-		if (!DB_URL_DEFAULT) {
-			console.error('❌ Error: DB_URL_DEFAULT belum disetel di variabel lingkungan (.env)!');
-			process.exit(1);
-		}
-		console.info('▶ Menyiapkan Database Development (Local)...');
-		await setupDatabaseByUrl(DB_URL, {
-			pushSchema,
-			createDbIfNotExists: true,
-			defaultDbUrl: DB_URL_DEFAULT
-		});
-
-		console.info('\n▶ Menyiapkan Database Testing (Local)...');
-		await setupDatabaseByUrl(DB_URL_TEST, {
-			pushSchema,
-			createDbIfNotExists: true,
-			defaultDbUrl: DB_URL_DEFAULT
-		});
+		console.error(`❌ Target "${target}" tidak valid! Gunakan:   --target=test | dev`);
+		process.exit(1);
 	}
 
 	console.info('\n✨ Setup database selesai dengan sukses!');

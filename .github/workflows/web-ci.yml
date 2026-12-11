@@ -29,3 +29,6 @@ jobs:
 
       - name: Run Build
         run: bun run build
+        env:
+          NEXT_PUBLIC_API_URL: https://api.digilh.local
+          NEXT_PUBLIC_APP_URL: https://digilh.local

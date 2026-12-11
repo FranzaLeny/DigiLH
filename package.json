@@ -8,6 +8,7 @@
 		"install:web": "bun install --cwd digilh-web",
 		"install:sync": "npm --prefix digilh-sync install",
 		"install:mobile": "cd digilh-mobile && flutter pub get",
+		"db:api": "bun --cwd digilh-api db",
 		"dev:api": "bun run --cwd digilh-api dev",
 		"dev:web": "bun run --cwd digilh-web dev",
 		"dev:sync": "npm --prefix digilh-sync run dev",

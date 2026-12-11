@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 import { logger } from 'hono/logger';
 
 import server from '../dist/server.js';
-import openApiDoc from '../docs/openapi.json';
+import openApiDoc from '../public/openapi.json';
 
 const app = new Hono();
 

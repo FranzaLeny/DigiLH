@@ -9,7 +9,6 @@ dotenv.config();
 
 const DB_URL = process.env.DB_URL;
 const DB_URL_TEST = process.env.DB_URL_TEST;
-const DB_URL_NEON = process.env.DB_URL_NEON;
 
 export interface DefaultKinerjaSeed {
 	kode: string;
@@ -292,7 +291,11 @@ export const seedKinerjaForDb = async (dbUrl: string, name: string): Promise<voi
 export const runSeedKinerja = async (): Promise<void> => {
 	const args = process.argv.slice(2);
 	const targetArg = args.find((arg) => arg.startsWith('--target='));
-	const target = targetArg ? targetArg.split('=')[1] : 'dev';
+	const target = targetArg
+		? targetArg.split('=')[1]
+		: process.env.NODE_ENV === 'test'
+			? 'test'
+			: 'dev';
 
 	console.info('\n=============================================================');
 	console.info('🌱 Seeding Indikator Kinerja Lingkungan Hidup (Renstra & RPJMD)');
@@ -304,25 +307,29 @@ export const runSeedKinerja = async (): Promise<void> => {
 			console.error('❌ Error: DB_URL belum disetel di variabel lingkungan (.env)!');
 			process.exit(1);
 		}
-		await seedKinerjaForDb(DB_URL, 'Development (Local)');
+		await seedKinerjaForDb(
+			DB_URL,
+			DB_URL?.toLowerCase().includes('neon.tech') || DB_URL?.toLowerCase().includes('db.prisma.io')
+				? 'Cloud (Managed)'
+				: 'Development (Local)'
+		);
 	} else if (target === 'test') {
 		if (!DB_URL_TEST) {
 			console.error('❌ Error: DB_URL_TEST belum disetel di variabel lingkungan (.env)!');
 			process.exit(1);
 		}
 		await seedKinerjaForDb(DB_URL_TEST, 'Testing (Local)');
-	} else if (target === 'neon') {
-		if (!DB_URL_NEON) {
-			console.error('❌ Error: DB_URL_NEON belum disetel di variabel lingkungan (.env)!');
-			process.exit(1);
-		}
-		await seedKinerjaForDb(DB_URL_NEON, 'Cloud (Neon)');
 	} else if (target === 'all') {
-		if (DB_URL) await seedKinerjaForDb(DB_URL, 'Development (Local)');
+		if (DB_URL)
+			await seedKinerjaForDb(
+				DB_URL,
+				DB_URL?.toLowerCase().includes('neon.tech') || DB_URL?.toLowerCase().includes('db.prisma.io')
+					? 'Cloud (Managed)'
+					: 'Development (Local)'
+			);
 		if (DB_URL_TEST) await seedKinerjaForDb(DB_URL_TEST, 'Testing (Local)');
-		if (DB_URL_NEON) await seedKinerjaForDb(DB_URL_NEON, 'Cloud (Neon)');
 	} else {
-		console.error(`❌ Target "${target}" tidak valid! Gunakan: dev | test | neon | all`);
+		console.error(`❌ Target "${target}" tidak valid! Gunakan: dev | test | all`);
 		process.exit(1);
 	}
 

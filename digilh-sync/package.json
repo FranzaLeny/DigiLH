@@ -1,7 +1,7 @@
 {
 	"name": "digilh-sync",
 	"version": "1.0.0",
-	"main": "./out/main/index.js",
+	"main": "./dist/bundle/main/index.js",
 	"scripts": {
 		"dev": "electron-vite dev",
 		"build": "electron-vite build",

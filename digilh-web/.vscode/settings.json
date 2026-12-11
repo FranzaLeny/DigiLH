@@ -18,11 +18,7 @@
 		// "source.action.useSortedInterfaceMembers.biome": "explicit"
 	},
 	// Suggestion and Intellisense
-	"editor.quickSuggestions": {
-		"comments": "off",
-		"other": "inline",
-		"strings": "off"
-	},
+	"editor.quickSuggestions": { "comments": "off", "other": "inline", "strings": "off" },
 	"editor.suggestOnTriggerCharacters": false,
 	"editor.parameterHints.enabled": true,
 	"editor.inlineSuggest.enabled": true,
@@ -73,28 +69,14 @@
 	"js/ts.updateImportsOnFileMove.enabled": "always",
 	// Biome & Linter LSP Configurations
 	"biome.lsp.bin": "./node_modules/@biomejs/biome/bin",
-	"[html]": {
-		"editor.defaultFormatter": "vscode.html-language-features"
-	},
+	"[html]": { "editor.defaultFormatter": "vscode.html-language-features" },
 	// Tailwind CSS Configurations
 	// "tailwindCSS.files.exclude": ["**/src/shared/components/ui/shadcn/**"],
-	"tailwindCSS.includeLanguages": {
-		"javascript": "javascript"
-	},
-	"tailwindCSS.classAttributes": [
-		"className",
-		"classNames"
-	],
-	"tailwindCSS.experimental.classRegex": [
-		"class(?:Name|Names)?\\s*:\\s*[\"'`]([^\"'`]*)[\"'`]"
-	],
-	"tailwindCSS.classFunctions": [
-		"cn",
-		"cva"
-	],
+	"tailwindCSS.includeLanguages": { "javascript": "javascript" },
+	"tailwindCSS.classAttributes": ["className", "classNames"],
+	"tailwindCSS.experimental.classRegex": ["class(?:Name|Names)?\\s*:\\s*[\"'`]([^\"'`]*)[\"'`]"],
+	"tailwindCSS.classFunctions": ["cn", "cva"],
 	"tailwindCSS.experimental.configFile": "./src/app/globals.css",
-	"[xml]": {
-		"editor.defaultFormatter": "redhat.vscode-xml"
-	},
+	"[xml]": { "editor.defaultFormatter": "redhat.vscode-xml" },
 	"tailwindCSS.lint.cssConflict": "ignore"
 }

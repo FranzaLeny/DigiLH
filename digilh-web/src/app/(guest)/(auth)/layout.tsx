@@ -7,6 +7,8 @@ import { NO_INDEX_ROBOTS } from '@/shared/config/seo-config';
 
 export const metadata: Metadata = { robots: NO_INDEX_ROBOTS };
 
+export const instant = false;
+
 export default async function Layout({ children }: { children: React.ReactNode }) {
 	const session = await getServerSession();
 	if (session?.user) {

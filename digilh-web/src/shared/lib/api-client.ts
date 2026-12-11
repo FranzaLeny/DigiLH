@@ -47,8 +47,8 @@ export const getApiUrl = (url: string, base?: string) => {
 			clientUrl.port = API_PORT;
 		}
 		baseURL = clientUrl.toString();
-	} else if (!baseURL) {
-		baseURL = process.env.NEXT_API_URL || 'http://localhost';
+	} else if (!baseURL && process.env.NEXT_API_URL) {
+		baseURL = process.env.NEXT_API_URL;
 	}
 
 	const newBase = new URL(baseURL);
@@ -110,7 +110,7 @@ const request = async <T>(
 	url: string,
 	config: FetcherConfig & { method: string; body?: unknown }
 ): Promise<T> => {
-	const fullUrl = buildUrl(url, config);
+	const fullUrl = await buildUrl(url, config);
 	const { headers, ...restConfig } = config;
 	const isFormData = typeof FormData !== 'undefined' && config.body instanceof FormData;
 	const requestHeaders = new Headers(headers);
@@ -135,7 +135,11 @@ const request = async <T>(
 		body = config.body as BodyInit | null | undefined;
 	}
 
-	const defaultCredentials: RequestCredentials = isInternalRequestUrl(url, fullUrl, config.baseURL)
+	const defaultCredentials: RequestCredentials = (await isInternalRequestUrl(
+		url,
+		fullUrl,
+		config.baseURL
+	))
 		? 'include'
 		: 'same-origin';
 

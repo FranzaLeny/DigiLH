@@ -97,7 +97,7 @@
 		},
 		{
 			"assist": { "actions": { "source": { "useSortedKeys": "on" } } },
-			"includes": ["biome.json", "docs/api-json/**/*.json"]
+			"includes": ["biome.json", "public/api-json/**/*.json"]
 		}
 	],
 	"vcs": { "clientKind": "git", "enabled": true, "useIgnoreFile": true }

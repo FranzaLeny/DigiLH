@@ -1,10 +1,5 @@
 {
 	"files.eol": "\n",
-	"editor.formatOnSave": true,
-	"explorer.sortOrder": "type",
-	"explorer.sortOrderLexicographicOptions": "unicode",
-	"js/ts.tsserver.maxMemory": 4096,
-	"typescript.tsserver.maxTsServerMemory": 4096,
 	"search.exclude": {
 		"**/node_modules": true,
 		"**/.next": true,
@@ -39,6 +34,5 @@
 	"editor.fontVariations": true,
 	"editor.stickyScroll.enabled": true,
 	"editor.stickyScroll.maxLineCount": 1,
-	"editor.minimap.enabled": false,
-	"workbench.sideBar.location": "right",
+	"editor.minimap.enabled": false
 }

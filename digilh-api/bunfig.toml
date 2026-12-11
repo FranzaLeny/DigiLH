@@ -4,9 +4,7 @@ smol = true
 root = "./__tests__"
 preload = ["./__tests__/setup.ts"]
 coverageSkipTestFiles = true
-# coverageThreshold = 0.9
 coverageThreshold = { lines = 0.99, functions = 0.9 }
-# coverageReporter = "lcov"
 coverageReporter = ["text", "lcov"]
 coveragePathIgnorePatterns = [
     "__tests__/**",
@@ -21,8 +19,7 @@ coveragePathIgnorePatterns = [
     "src/core/lib/gemini.ts",
     "src/core/lib/auth.ts"     
 ]
-# [test.reporter]
-# junit = "test.junit.xml"  # Output path for JUnit XML report
+
 
 [console]
 depth = 280

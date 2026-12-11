@@ -14,12 +14,10 @@
 
 # 2. Build Outputs & Caches
 digilh-api/dist/
-digilh-api/.dist/
 digilh-web/.next/
 digilh-web/out/
 digilh-web/build/
 digilh-web/next-env.d.ts
-digilh-sync/out/
 digilh-sync/dist/
 digilh-sync/.build/
 digilh-sync/analyze
@@ -62,12 +60,14 @@ digilh-mobile/android/key.properties
 *.sqlite
 *.sqlite3
 digilh-sync/settings.json
-digilh-api/scripts/db/backup*
-digilh-api/scripts/db/sync*
+/scripts/
+scripts/**/backup*
+scripts/**/sync*
 
 # 6. Large Local Binaries (Install via digilh-infra/README.md)
 digilh-infra/caddy.exe
 digilh-infra/postgres/
+digilh-api/auth-schema.ts
 
 # 7. Testing, Logs & Scratch
 **/coverage/
@@ -81,9 +81,10 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 **/temp/
+notes
 **/notes/
 *.notes.md
-digilh-mobile/docs/screenshoot/
+docs/mobile/screenshoot/
 .claude/
 **/issues/
 

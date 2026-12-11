@@ -3,7 +3,7 @@ import { serve } from 'bun';
 import { Scalar } from '@scalar/hono-api-reference';
 import { Hono } from 'hono';
 
-import openApiDoc from '../docs/openapi.json';
+import openApiDoc from '../public/openapi.json';
 import routes from './server';
 
 const envPort = Number(process.env.PORT || process.env.port);

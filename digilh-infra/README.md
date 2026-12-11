@@ -10,9 +10,11 @@ Folder ini berisi konfigurasi reverse proxy lokal menggunakan **Caddy** ([Caddyf
 
 | Alamat Akses | Target Backend / Frontend | Fungsi |
 | --- | --- | --- |
-| `https://digilh.local` | `/api/*`, `/doc`, `/docs/*`, `/reference` → `host.docker.internal:5000`; sisanya → `host.docker.internal:3000` | Domain pengembangan utama dengan HTTPS lokal (`tls internal`) |
-| `:5050` | `host.docker.internal:5000` | Proxy langsung ke API lokal |
-| `:5151` | `host.docker.internal:3000` | Proxy langsung ke Web lokal |
+| `https://digilh.local` | `/api/*`, `/doc`, `/docs/*`, `/reference` → API lokal (`:5000`); sisanya → Web lokal (`:3000`) | Domain pengembangan utama dengan HTTPS lokal (`tls internal`) |
+| `:5050` | API lokal (`:5000`) | Proxy langsung ke API lokal |
+| `:5151` | Web lokal (`:3000`) | Proxy langsung ke Web lokal |
+
+*(Catatan: di [Caddyfile](Caddyfile), upstream dapat mengarah ke `127.0.0.1` / `localhost` secara langsung di Windows maupun Linux; jika tertulis `host.docker.internal`, sesuaikan ke `127.0.0.1` bila tidak memakai Docker.)*
 
 ---
 
@@ -59,7 +61,11 @@ winget install CaddyServer.Caddy
    ```powershell
    .\digilh-infra\caddy.exe run --config .\digilh-infra\Caddyfile
    ```
-4. Saat pertama kali menjalankan `tls internal`, izinkan prompt UAC Windows jika Caddy meminta instalasi *Caddy Local Authority Root Certificate* ke Windows Trust Store agar `https://digilh.local` dipercaya oleh browser dan Node/Bun.
+4. Saat pertama kali menjalankan `tls internal`, izinkan prompt UAC Windows jika Caddy meminta instalasi *Caddy Local Authority Root Certificate* ke Windows Trust Store agar `https://digilh.local` dipercaya oleh browser.
+5. Jika SSR Next.js (`digilh-web`) memanggil `https://digilh.local` dan muncul error `UNABLE_TO_GET_ISSUER_CERT_LOCALLY`, tambahkan `NODE_EXTRA_CA_CERTS` pada `digilh-web/.env` dengan **forward slash (`/`)** agar `\r` tidak terbaca sebagai *escape sequence*:
+   ```env
+   NODE_EXTRA_CA_CERTS="C:/Users/<USER>/AppData/Roaming/Caddy/pki/authorities/local/root.crt"
+   ```
 
 ---
 

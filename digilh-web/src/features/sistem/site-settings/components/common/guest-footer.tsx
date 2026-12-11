@@ -159,7 +159,7 @@ export const GuestFooter = ({ organisasi }: { organisasi?: OrganisasiRow | null 
 													aria-label={`Media sosial ${link.platform}`}
 													className='border-border/80 bg-muted/50 text-muted-foreground flex h-8 w-8 items-center justify-center rounded-lg border transition-colors hover:border-emerald-800 hover:bg-emerald-50 hover:text-emerald-800 dark:hover:bg-emerald-950 dark:hover:text-emerald-300'
 													href={link.href ?? '#'}
-													key={link.platform}
+													key={`${link.platform}-${link.href}`}
 													rel='noopener noreferrer'
 													target='_blank'
 												>
@@ -211,7 +211,7 @@ export const GuestFooter = ({ organisasi }: { organisasi?: OrganisasiRow | null 
 								<Link
 									className='inline-flex min-h-6 items-center py-1 underline-offset-2 transition-all hover:text-emerald-800 hover:underline focus:outline-none focus-visible:text-emerald-800 focus-visible:underline dark:hover:text-emerald-400 dark:focus-visible:text-emerald-400'
 									href={item.href}
-									key={item.label}
+									key={`${item.label}-${item.href}`}
 									prefetch={true}
 									scroll={true}
 								>
@@ -231,7 +231,7 @@ export const GuestFooter = ({ organisasi }: { organisasi?: OrganisasiRow | null 
 									<Link
 										className='inline-flex min-h-6 items-center gap-1 py-1 underline-offset-2 transition-all hover:text-emerald-800 hover:underline focus:outline-none focus-visible:text-emerald-800 focus-visible:underline dark:hover:text-emerald-400 dark:focus-visible:text-emerald-400'
 										href={item.href}
-										key={item.label}
+										key={`${item.label}-${item.href}`}
 										rel={isExternal ? 'noopener noreferrer' : undefined}
 										scroll={!isExternal}
 										target={isExternal ? '_blank' : undefined}
