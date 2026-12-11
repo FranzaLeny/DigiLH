@@ -44,6 +44,7 @@ const trustedOrigins = (process?.env?.TRUSTED_ORIGINS?.split(',') ?? [])
 	.filter(Boolean);
 
 const options = {
+	onAPIError: { throw: true },
 	rateLimit: {
 		window: 60,
 		max: 120,

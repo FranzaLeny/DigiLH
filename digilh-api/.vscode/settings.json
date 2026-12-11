@@ -27,20 +27,12 @@
 	// ------------------------------------------------------------------------------
 	// 3. LANGUAGE OVERRIDES
 	// ------------------------------------------------------------------------------
-	"[typescript]": {
-		"editor.defaultFormatter": "biomejs.biome"
-	},
-	"[html]": {
-		"editor.defaultFormatter": "vscode.html-language-features"
-	},
+	"[typescript]": { "editor.defaultFormatter": "biomejs.biome" },
+	"[html]": { "editor.defaultFormatter": "vscode.html-language-features" },
 	// ------------------------------------------------------------------------------
 	// 4. INTELLISENSE & SUGGESTIONS
 	// ------------------------------------------------------------------------------
-	"editor.quickSuggestions": {
-		"comments": "off",
-		"other": "inline",
-		"strings": "off"
-	},
+	"editor.quickSuggestions": { "comments": "off", "other": "inline", "strings": "off" },
 	"editor.suggestOnTriggerCharacters": false,
 	"editor.parameterHints.enabled": false,
 	"editor.inlineSuggest.enabled": true,
@@ -50,10 +42,7 @@
 	// 5. FILE & WATCHER EXCLUSIONS
 	// ------------------------------------------------------------------------------
 	"files.eol": "\n",
-	"files.exclude": {
-		"**/.git": false,
-		"**/node_modules": false
-	},
+	"files.exclude": { "**/.git": false, "**/node_modules": false },
 	"search.exclude": {
 		"**/node_modules": true,
 		"**/.dist": true,
@@ -90,7 +79,5 @@
 	// ------------------------------------------------------------------------------
 	"js/ts.tsserver.maxMemory": 2048,
 	"js/ts.hover.maximumLength": 40000,
-	"[json]": {
-		"editor.defaultFormatter": "vscode.json-language-features"
-	}
+	"[json]": { "editor.defaultFormatter": "vscode.json-language-features" }
 }
