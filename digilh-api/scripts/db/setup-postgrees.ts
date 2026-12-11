@@ -30,6 +30,7 @@ export const runSetup = async (): Promise<void> => {
 	console.info('\n=============================================================');
 	console.info('🚀 Database Initialization (Extensions, Constraints & Slugs)');
 	console.info(`   Target: ${target} |  Schema: ${schema}`);
+	console.info(`   Target DB_UR: ${DB_URL}`);
 	console.info('=============================================================\n');
 
 	const setupPrimaryDb = async (url: string): Promise<void> => {
