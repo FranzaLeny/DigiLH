@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
 import { resolve } from "node:path";
 import { spawn } from "bun";
 import dotenv from "dotenv";
@@ -12,8 +12,31 @@ dotenv.config({ path: resolve(envDir, `.env.${env}`) });
 dotenv.config({ path: resolve(envDir, ".env.local") });
 dotenv.config({ path: resolve(envDir, ".env") });
 
-const BACKUP_DIR = resolve(process.cwd(), "temp", "backups");
-const LATEST_BACKUP_PATH = resolve(BACKUP_DIR, "latest.sql");
+const BACKUP_ROOT_DIR = resolve(process.cwd(), "temp", "backups", "data");
+const LATEST_BACKUP_DIR = resolve(BACKUP_ROOT_DIR, "latest");
+const DEFAULT_CONCURRENCY = 1;
+
+const parseConcurrency = (args) => {
+	const arg = args.find((a) => a.startsWith("--concurrency=") || a.startsWith("-c="))?.split("=")[1];
+	const parsed = Number.parseInt(arg ?? "", 10);
+	return Number.isFinite(parsed) && parsed > 0 ? parsed : DEFAULT_CONCURRENCY;
+};
+
+const runWithConcurrency = async (items, concurrency, worker) => {
+	const results = new Array(items.length);
+	let nextIndex = 0;
+	const runners = Array.from(
+		{ length: Math.min(concurrency, items.length) },
+		async () => {
+			while (nextIndex < items.length) {
+				const currentIndex = nextIndex++;
+				results[currentIndex] = await worker(items[currentIndex], currentIndex);
+			}
+		},
+	);
+	await Promise.all(runners);
+	return results;
+};
 
 const maskDbUrl = (rawUrl) => {
 	try {
@@ -31,50 +54,46 @@ const resolvePortablePgBinDir = () => {
 		resolve(import.meta.dir, "../../digilh-infra/postgres/bin"),
 	];
 	for (const dir of candidates) {
-		if (existsSync(resolve(dir, "pg_dump.exe"))) return dir;
+		if (
+			existsSync(resolve(dir, "pg_dump.exe")) &&
+			existsSync(resolve(dir, "psql.exe"))
+		) {
+			return dir;
+		}
 	}
 	return null;
 };
 
-const detectPgDumpRunner = () => {
+const detectPgToolRunner = () => {
 	const portableBinDir = resolvePortablePgBinDir();
 	if (portableBinDir) return { mode: "portable", binDir: portableBinDir };
-	if (spawnSync("pg_dump", ["--version"], { stdio: "ignore" }).status === 0) {
+	if (
+		spawnSync("pg_dump", ["--version"], { stdio: "ignore" }).status === 0 &&
+		spawnSync("psql", ["--version"], { stdio: "ignore" }).status === 0
+	) {
 		return { mode: "local" };
 	}
 	throw new Error(
-		"pg_dump tidak ditemukan di digilh-infra/postgres atau PATH lokal.",
+		"pg_dump/psql tidak ditemukan di digilh-infra/postgres atau PATH lokal.",
 	);
 };
 
-const buildPgDumpCommand = (runner, backupDbUrl) => {
-	const pgDumpBin =
-		runner.mode === "portable"
-			? resolve(runner.binDir, "pg_dump.exe")
-			: "pg_dump";
-	return [
-		pgDumpBin,
-		"--no-owner",
-		"--no-privileges",
-		"--schema=public",
-		"--data-only",
-		"--disable-triggers",
-		backupDbUrl,
-	];
-};
+const getBinPath = (runner, binName) =>
+	runner.mode === "portable"
+		? resolve(runner.binDir, `${binName}.exe`)
+		: binName;
 
-const dumpDatabase = async (runner, backupDbUrl) => {
-	if (!existsSync(BACKUP_DIR)) mkdirSync(BACKUP_DIR, { recursive: true });
-	const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
-	const backupFilePath = resolve(BACKUP_DIR, `backup-${timestamp}.sql`);
-
-	console.info(
-		`\uD83D\uDCE1 Menjalankan pg_dump (data-only) dari DB (${maskDbUrl(backupDbUrl)})...`,
+const listPublicTables = async (runner, backupDbUrl) => {
+	const psqlBin = getBinPath(runner, "psql");
+	const proc = spawn(
+		[
+			psqlBin,
+			"-Atc",
+			"SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename;",
+			backupDbUrl,
+		],
+		{ stdout: "pipe", stderr: "pipe" },
 	);
-	console.info(`   Runner : ${runner.mode}`);
-
-	const cmd = buildPgDumpCommand(runner, backupDbUrl);
-	const proc = spawn(cmd, { stdout: "pipe", stderr: "pipe" });
 	const [stdoutText, stderrText, exitCode] = await Promise.all([
 		new Response(proc.stdout).text(),
 		new Response(proc.stderr).text(),
@@ -82,29 +101,92 @@ const dumpDatabase = async (runner, backupDbUrl) => {
 	]);
 
 	if (exitCode !== 0) {
-		console.error("\u274C pg_dump gagal dijalankan:", stderrText.trim());
+		console.error("\u274C Gagal mengambil daftar tabel:", stderrText.trim());
 		process.exit(1);
 	}
 
-	await Bun.write(backupFilePath, stdoutText);
-	copyFileSync(backupFilePath, LATEST_BACKUP_PATH);
+	return stdoutText
+		.split(/\r?\n/)
+		.map((t) => t.trim())
+		.filter(Boolean);
+};
 
-	const sizeKb = (Buffer.byteLength(stdoutText, "utf-8") / 1024).toFixed(2);
-	console.info(`   \u2705 Backup data-only berhasil disimpan (${sizeKb} KB):`);
-	console.info(`      - ${backupFilePath}`);
-	console.info(`      - ${LATEST_BACKUP_PATH}`);
-	return backupFilePath;
+const dumpTableData = async (runner, backupDbUrl, tableName, outDir) => {
+	const pgDumpBin = getBinPath(runner, "pg_dump");
+	const proc = spawn(
+		[
+			pgDumpBin,
+			"--no-owner",
+			"--no-privileges",
+			"--data-only",
+			"--disable-triggers",
+			`--table=public.${tableName}`,
+			backupDbUrl,
+		],
+		{ stdout: "pipe", stderr: "pipe" },
+	);
+	const [stdoutText, stderrText, exitCode] = await Promise.all([
+		new Response(proc.stdout).text(),
+		new Response(proc.stderr).text(),
+		proc.exited,
+	]);
+
+	if (exitCode !== 0) {
+		console.error(
+			`\u274C pg_dump gagal untuk tabel ${tableName}:`,
+			stderrText.trim(),
+		);
+		process.exit(1);
+	}
+
+	const filePath = resolve(outDir, `${tableName}.sql`);
+	await Bun.write(filePath, stdoutText);
+	return Buffer.byteLength(stdoutText, "utf-8");
 };
 
 const run = async () => {
+	const args = process.argv.slice(2);
+	const concurrency = parseConcurrency(args);
 	const backupDbUrl = process.env.DB_URL_BACKUP;
 	if (!backupDbUrl) {
 		console.error("\u274C Error: DB_URL_BACKUP belum disetel di .env.");
 		process.exit(1);
 	}
 
-	const runner = detectPgDumpRunner();
-	await dumpDatabase(runner, backupDbUrl);
+	const runner = detectPgToolRunner();
+	console.info(
+		`\uD83D\uDCE1 Mengambil daftar tabel dari DB (${maskDbUrl(backupDbUrl)})...`,
+	);
+	console.info(`   Runner      : ${runner.mode}`);
+	console.info(`   Concurrency : ${concurrency}`);
+
+	const tables = await listPublicTables(runner, backupDbUrl);
+	if (tables.length === 0) {
+		console.warn("\u26A0\uFE0F Tidak ada tabel di schema public.");
+		return;
+	}
+
+	const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
+	const backupDir = resolve(BACKUP_ROOT_DIR, timestamp);
+	mkdirSync(backupDir, { recursive: true });
+
+	let totalBytes = 0;
+	await runWithConcurrency(tables, concurrency, async (table) => {
+		const bytes = await dumpTableData(runner, backupDbUrl, table, backupDir);
+		totalBytes += bytes;
+		console.info(`   - ${table}.sql (${(bytes / 1024).toFixed(2)} KB)`);
+	});
+
+	if (existsSync(LATEST_BACKUP_DIR)) {
+		rmSync(LATEST_BACKUP_DIR, { recursive: true, force: true });
+	}
+	cpSync(backupDir, LATEST_BACKUP_DIR, { recursive: true });
+
+	console.info(
+		`\n\u2705 Backup data per tabel selesai (${tables.length} tabel, ${(totalBytes / 1024).toFixed(2)} KB):`,
+	);
+	console.info(`   - ${backupDir}`);
+	console.info(`   - ${LATEST_BACKUP_DIR}`);
 };
 
 run().catch((err) => {

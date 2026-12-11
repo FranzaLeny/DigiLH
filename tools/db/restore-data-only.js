@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { spawn } from "bun";
 import dotenv from "dotenv";
@@ -12,8 +12,31 @@ dotenv.config({ path: resolve(envDir, `.env.${env}`) });
 dotenv.config({ path: resolve(envDir, ".env.local") });
 dotenv.config({ path: resolve(envDir, ".env") });
 
-const BACKUP_DIR = resolve(process.cwd(), "temp", "backups");
-const LATEST_BACKUP_PATH = resolve(BACKUP_DIR, "latest.sql");
+const BACKUP_ROOT_DIR = resolve(process.cwd(), "temp", "backups", "data");
+const LATEST_BACKUP_DIR = resolve(BACKUP_ROOT_DIR, "latest");
+const DEFAULT_CONCURRENCY = 1;
+
+const parseConcurrency = (args) => {
+	const arg = args.find((a) => a.startsWith("--concurrency=") || a.startsWith("-c="))?.split("=")[1];
+	const parsed = Number.parseInt(arg ?? "", 10);
+	return Number.isFinite(parsed) && parsed > 0 ? parsed : DEFAULT_CONCURRENCY;
+};
+
+const runWithConcurrency = async (items, concurrency, worker) => {
+	const results = new Array(items.length);
+	let nextIndex = 0;
+	const runners = Array.from(
+		{ length: Math.min(concurrency, items.length) },
+		async () => {
+			while (nextIndex < items.length) {
+				const currentIndex = nextIndex++;
+				results[currentIndex] = await worker(items[currentIndex], currentIndex);
+			}
+		},
+	);
+	await Promise.all(runners);
+	return results;
+};
 
 const maskDbUrl = (rawUrl) => {
 	try {
@@ -53,17 +76,7 @@ const buildPsqlCommand = (runner, restoreDbUrl) => {
 	return [psqlBin, "-v", "ON_ERROR_STOP=0", restoreDbUrl];
 };
 
-const restoreDatabase = async (runner, restoreDbUrl, sqlFilePath) => {
-	if (!existsSync(sqlFilePath)) {
-		console.error(`\u274C File backup tidak ditemukan: ${sqlFilePath}`);
-		process.exit(1);
-	}
-
-	console.info(
-		`\uD83D\uDCE5 Me-restore data-only dari "${sqlFilePath}" ke DB (${maskDbUrl(restoreDbUrl)})...`,
-	);
-	console.info(`   Runner : ${runner.mode}`);
-
+const restoreTableFile = async (runner, restoreDbUrl, sqlFilePath) => {
 	const psqlCmd = buildPsqlCommand(runner, restoreDbUrl);
 	const proc = spawn(psqlCmd, {
 		stdin: Bun.file(sqlFilePath),
@@ -77,31 +90,23 @@ const restoreDatabase = async (runner, restoreDbUrl, sqlFilePath) => {
 	]);
 
 	if (exitCode !== 0) {
-		console.error("\u274C Restore gagal:", stderrText.trim());
+		console.error(
+			`\u274C Restore gagal untuk ${sqlFilePath}:`,
+			stderrText.trim(),
+		);
 		process.exit(1);
 	}
 
-	const errorLines = stderrText
+	return stderrText
 		.split(/\r?\n/)
 		.filter((line) => line.includes("ERROR:"));
-	if (errorLines.length > 0) {
-		console.warn(
-			`\u26A0\uFE0F Restore selesai dengan ${errorLines.length} error SQL:`,
-		);
-		for (const errLine of errorLines.slice(0, 10)) {
-			console.warn(`   - ${errLine}`);
-		}
-		if (errorLines.length > 10) {
-			console.warn(`   ... (${errorLines.length - 10} error lainnya)`);
-		}
-	}
-
-	console.info("   \u2705 Restore data-only selesai.");
 };
 
 const run = async () => {
 	const args = process.argv.slice(2);
+	const dirArg = args.find((a) => a.startsWith("--dir="))?.split("=")[1];
 	const fileArg = args.find((a) => a.startsWith("--file="))?.split("=")[1];
+	const concurrency = parseConcurrency(args);
 	const restoreDbUrl = process.env.DB_URL_RESTORE;
 
 	if (!restoreDbUrl) {
@@ -109,12 +114,76 @@ const run = async () => {
 		process.exit(1);
 	}
 
-	const sqlFilePath = fileArg
-		? resolve(process.cwd(), fileArg)
-		: LATEST_BACKUP_PATH;
-
 	const runner = detectPsqlRunner();
-	await restoreDatabase(runner, restoreDbUrl, sqlFilePath);
+
+	if (fileArg) {
+		const sqlFilePath = resolve(process.cwd(), fileArg);
+		if (!existsSync(sqlFilePath)) {
+			console.error(`\u274C File backup tidak ditemukan: ${sqlFilePath}`);
+			process.exit(1);
+		}
+		console.info(
+			`\uD83D\uDCE5 Me-restore data dari "${sqlFilePath}" ke DB (${maskDbUrl(restoreDbUrl)})...`,
+		);
+		const errorLines = await restoreTableFile(runner, restoreDbUrl, sqlFilePath);
+		if (errorLines.length > 0) {
+			console.warn(`\u26A0\uFE0F Selesai dengan ${errorLines.length} error SQL.`);
+		}
+		console.info("   \u2705 Restore data selesai.");
+		return;
+	}
+
+	const targetDir = dirArg
+		? resolve(process.cwd(), dirArg)
+		: LATEST_BACKUP_DIR;
+	if (!existsSync(targetDir)) {
+		console.error(`\u274C Folder backup tidak ditemukan: ${targetDir}`);
+		process.exit(1);
+	}
+
+	const files = readdirSync(targetDir)
+		.filter((f) => f.endsWith(".sql"))
+		.sort();
+
+	if (files.length === 0) {
+		console.warn(`\u26A0\uFE0F Tidak ada file .sql di ${targetDir}`);
+		return;
+	}
+
+	console.info(
+		`\uD83D\uDCE5 Me-restore ${files.length} tabel dari "${targetDir}" ke DB (${maskDbUrl(restoreDbUrl)})...`,
+	);
+	console.info(`   Runner      : ${runner.mode}`);
+	console.info(`   Concurrency : ${concurrency}`);
+
+	let totalErrors = 0;
+	const sampleErrors = new Set();
+	await runWithConcurrency(files, concurrency, async (file) => {
+		const errorLines = await restoreTableFile(
+			runner,
+			restoreDbUrl,
+			resolve(targetDir, file),
+		);
+		totalErrors += errorLines.length;
+		for (const line of errorLines) {
+			if (sampleErrors.size < 10) sampleErrors.add(line);
+		}
+		const statusIcon = errorLines.length > 0 ? "\u26A0\uFE0F" : "\u2705";
+		console.info(
+			`   ${statusIcon} ${file}${errorLines.length > 0 ? ` (${errorLines.length} error)` : ""}`,
+		);
+	});
+
+	if (sampleErrors.size > 0) {
+		console.warn("\n\u26A0\uFE0F Contoh error SQL yang muncul:");
+		for (const errLine of sampleErrors) {
+			console.warn(`   - ${errLine}`);
+		}
+	}
+
+	console.info(
+		`\n\u2705 Restore data per tabel selesai (${files.length} tabel, ${totalErrors} error SQL).`,
+	);
 };
 
 run().catch((err) => {
