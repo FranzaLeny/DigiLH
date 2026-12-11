@@ -67,6 +67,7 @@ digilh-api/scripts/db/sync*
 
 # 6. Large Local Binaries (Install via digilh-infra/README.md)
 digilh-infra/caddy.exe
+digilh-infra/postgres/
 
 # 7. Testing, Logs & Scratch
 **/coverage/
