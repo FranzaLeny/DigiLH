@@ -6,28 +6,23 @@ Workspace monorepo terpadu untuk seluruh aplikasi **DigiLH (Digitalisasi Integra
 
 ## Arsitektur Ekosistem Workspace
 
-```text
-                    ┌──────────────────────────────────────────┐
-                    │   digilh-infra (Caddy Reverse Proxy)     │
-                    │   https://digilh.local | :5050 | :5151   │
-                    └─────────────┬──────────────┬─────────────┘
-                                  │              │
-                 ┌────────────────▼──┐        ┌──▼─────────────────┐
-                 │    digilh-web     │        │     digilh-api     │
-                 │ Next.js 16 + Bun  ├───────►│ Hono + Drizzle ORM │◄── PostgreSQL
-                 │    (Port 3000)    │  REST  │  (Port 3001/5000)  │    (digilh / digilh_test)
-                 └───────────────────┘        └──▲──────────────▲──┘
-                                                 │              │
-                        Better Auth (configId)   │              │  API Key Bridge
-                       ┌─────────────────────────┘              └────────────────────────┐
-                       │                                                                 │
-            ┌──────────┴──────────┐                                           ┌──────────┴──────────┐
-            │    digilh-mobile    │                                           │     digilh-sync     │
-            │ Flutter Android App │                                           │ Electron + SQLite   │
-            │ (id.my.dlhlembata)  │                                           │  (digilh_sync.db)   │
-            └─────────────────────┘                                           └──────────┬──────────┘
-                                                                                         │
-                                                                                  SIPD-RI & SIPD-Peta
+```mermaid
+flowchart TD
+    Infra["digilh-infra (Caddy Reverse Proxy)<br/>https://digilh.local | :5050 | :5151"]
+    Web["digilh-web<br/>Next.js 16 + Bun (Port 3000)"]
+    Api["digilh-api<br/>Hono + Drizzle ORM (Port 3001/5000)"]
+    Db[("PostgreSQL<br/>digilh / digilh_test")]
+    Mobile["digilh-mobile<br/>Flutter Android App (id.my.dlhlembata)"]
+    Sync["digilh-sync<br/>Electron + SQLite (digilh_sync.db)"]
+    Sipd["SIPD-RI & SIPD-Peta"]
+
+    Infra --> Web
+    Infra --> Api
+    Web -- "REST" --> Api
+    Api <--> Db
+    Mobile -- "Better Auth (configId)" --> Api
+    Sync -- "API Key Bridge" --> Api
+    Sync --> Sipd
 ```
 
 ---
@@ -40,7 +35,7 @@ Workspace monorepo terpadu untuk seluruh aplikasi **DigiLH (Digitalisasi Integra
 | `digilh-web/` | Portal Publik, Dashboard Admin, Keuangan & Laboratorium | Bun `1.4.4`, Next.js 16, React 19, Tailwind v4, Shadcn UI | [digilh-web/README.md](digilh-web/README.md) |
 | `digilh-mobile/` | Aplikasi Presensi Pegawai (Geofencing & Selfie) | Flutter (`digilh_mobile`), Riverpod, GoRouter, Dio, SQLite | [digilh-mobile/README.md](digilh-mobile/README.md) |
 | `digilh-sync/` | Aplikasi Desktop Scraper, Staging & Sinkronisasi SIPD | Electron 45, React 19, Vite, `@libsql/client`, Drizzle | [digilh-sync/README.md](digilh-sync/README.md) |
-| `digilh-infra/` | Reverse proxy lokal (`digilh.local`) & panduan Caddy | Caddy `v2.10+`, [Caddyfile](digilh-infra/Caddyfile) | [digilh-infra/README.md](digilh-infra/README.md) |
+| `digilh-infra/` | Opsional: contoh reverse proxy lokal (`digilh.local`) & pengelola PostgreSQL portable; lintas subdomain cukup pakai `BETTER_AUTH_DOMAIN` | Caddy `v2.10+`, [Caddyfile](digilh-infra/Caddyfile) | [digilh-infra/README.md](digilh-infra/README.md) |
 | `issues/` | Daftar backlog & catatan teknis lokal lintas proyek (gitignored) | Markdown lokal terpusat | — |
 
 ---
@@ -137,42 +132,111 @@ Status implementasi ditandai dengan:
 
 ---
 
-## Panduan Setup & Menjalankan Workspace Lokal
+## Panduan Setup & Menjalankan Pertama Kali
 
-### Prasyarat
+Fokus utama setup awal adalah **Infra (PostgreSQL + Caddy)**, **API (`digilh-api`)**, dan **Web (`digilh-web`)**. Aplikasi **Mobile (`digilh-mobile`)** dan **Sync (`digilh-sync`)** bersifat **opsional** dan hanya perlu disiapkan jika dibutuhkan.
 
-- **Bun** `1.4.4` (untuk `digilh-api`, `digilh-web`, dan script orchestrator root)
-- **Node.js** `22+` & **npm** (untuk `digilh-sync`)
-- **Flutter SDK** `stable` + Android SDK / Java 21 (untuk `digilh-mobile`)
-- **PostgreSQL 18** (lokal atau Docker container)
-- **Caddy** `v2.10+` di `digilh-infra/caddy.exe` (ikuti panduan unduh di [digilh-infra/README.md](digilh-infra/README.md))
+### 1. Prasyarat
 
-### Langkah Awal
+- **Wajib (Infra, API & Web)**:
+  - **Bun** `1.4.4` (untuk `digilh-api`, `digilh-web`, dan script orchestrator root)
+  - **PostgreSQL** (PostgreSQL lokal/cloud di Linux/macOS/Windows, atau binary portable di `digilh-infra/postgres/` khusus Windows via [digilh-infra/README.md](digilh-infra/README.md))
+- **Opsional (Jika Dibutuhkan)**:
+  - **Caddy** `v2.10+` (`caddy` di Linux/macOS atau `digilh-infra/caddy.exe` di Windows) — menjalankan API & Web di satu domain lokal `https://digilh.local` tanpa mengandalkan `BETTER_AUTH_DOMAIN` lintas subdomain ([digilh-infra/README.md](digilh-infra/README.md))
+  - **Node.js** `22+` & **npm** (untuk `digilh-sync`)
+  - **Flutter SDK** `stable` + Android SDK / Java 21 (untuk `digilh-mobile`)
 
-1. Pasang dependensi tiap proyek yang Anda kerjakan:
+### 2. Setup Pertama Kali (Infra, API & Web)
+
+1. **Tentukan pengaturan Infra, Port & Domain Lokal terlebih dahulu**:
+   - Tentukan port **PostgreSQL** (misal `5432`) serta nama database (`digilh` untuk dev dan `digilh_test` untuk test).
+   - Tentukan port **API (`digilh-api`)** dan **Web (`digilh-web`)** yang akan digunakan.
+   - *(Opsional, jika memakai Caddy lokal)* Tambahkan entri domain lokal pada file `hosts` (`/etc/hosts` di Linux/macOS atau `C:\Windows\System32\drivers\etc\hosts` di Windows — nama host bebas, misal `127.0.0.1 digilh.local`, yang penting konsisten dengan konfigurasi `.env` selanjutnya) serta **daftarkan/trust sertifikat lokal Caddy** sesuai panduan [digilh-infra/README.md](digilh-infra/README.md) agar aman dan tidak error saat SSR di Node.js/Bun.
+2. **Pasang dependensi API dan Web**:
    ```bash
    bun run install:api
    bun run install:web
-   bun run install:sync
-   bun run install:mobile
    ```
-2. Siapkan `.env` / `.env.local` pada `digilh-api` dan `digilh-web`, `settings.json` pada `digilh-sync`, serta entri `digilh.local` di `hosts` sesuai panduan di [digilh-infra/README.md](digilh-infra/README.md).
-3. Jalankan pengembangan sekaligus di Windows Terminal (`digilh-api`, `digilh-web`, dan `caddy.exe`):
-   ```bat
-   dev-wt.bat
-   ```
-4. Buka workspace VS Code menggunakan file Multi-Root Workspace **[`digilh.code-workspace`](digilh.code-workspace)** agar konfigurasi Biome, Tailwind CSS, TypeScript, dan Flutter di tiap folder tidak saling bentrok.
+3. **Siapkan konfigurasi environment**:
+   - Salin `digilh-api/.env.example` ke `digilh-api/.env` dan `digilh-web/.env.example` ke `digilh-web/.env.local`.
+   - Sesuaikan `DATABASE_URL`, port API/Web, dan URL API/Web pada kedua file `.env` mengikuti pengaturan pada langkah 1.
+   - **Wajib konfigurasi Storage (Cloudflare R2 / S3)** pada `digilh-api/.env` (`API_ENDPOINT_R2`, `ACCESS_KEY_ID_R2`, `SECRET_ACCESS_KEY_R2`, `BUCKET_IMAGES_R2`, `IMAGE_URL_R2`), karena penyimpanan objek ini **wajib** untuk foto presensi, foto profil user, gambar berita, dan lampiran dokumen.
+4. **Nyalakan dan migrasi database PostgreSQL**:
+   ```bash
+   # 1. Nyalakan PostgreSQL:
+   #    - Ubuntu/Linux: sudo systemctl start postgresql
+   #    - Windows (portable): .\digilh-infra\postgres-ctl.ps1 start
 
-### Skrip Orkestrasi Root
+   # 2. Jalankan migrasi skema, ekstensi, constraint, dan trigger
+   bun db:api setup --target=dev
+   bun db:api setup --target=test
+
+   # 3. (Opsional) Isi data awal (seeding)
+   bun db:api seed
+   ```
+5. **Buka VS Code Multi-Root Workspace**:
+   Gunakan **[`digilh.code-workspace`](digilh.code-workspace)** agar konfigurasi Biome, Tailwind CSS, TypeScript, dan Flutter di tiap folder tidak saling bentrok.
+
+### 3. Menjalankan Development Mode
+
+- **Linux / macOS / Windows (Terminal Terpisah dari Root)**:
+  ```bash
+  bun run dev:api      # Jalankan digilh-api (hot reload)
+  bun run dev:web      # Jalankan digilh-web (Next.js dev)
+  # (Opsional) Jalankan Caddy reverse proxy:
+  # - Linux/macOS: caddy run --config digilh-infra/Caddyfile
+  # - Windows:     bun run dev:caddy
+  ```
+- **Cara Cepat Khusus Windows (Windows Terminal — API + Web + Caddy sekaligus)**:
+  ```bat
+  dev-wt.bat
+  ```
+
+### 4. Menjalankan Production Mode
+
+Untuk menjalankan simulasi atau deployment lokal dalam mode production:
+
+1. **Build API dan Web**:
+   ```bash
+   bun run build:api    # Build digilh-api (Vercel/Bun output)
+   bun run build:web    # Build digilh-web (Next.js production build)
+   ```
+   *(Catatan: untuk build standalone Bun di `digilh-api`, tersedia juga `bun --cwd digilh-api run build:bun`)*
+2. **Jalankan Server Production**:
+   ```bash
+   bun --cwd digilh-api run start    # Jalankan digilh-api mode production
+   bun --cwd digilh-web run start    # Jalankan digilh-web mode production
+   ```
+   *(Jika memakai reverse proxy lokal, jalankan juga `bun run dev:caddy` dan validasi dengan `bun run check:caddy`)*
+
+### 5. Setup & Menjalankan Mobile / Sync (Opsional)
+
+Jalankan langkah berikut **hanya jika** Anda mengerjakan `digilh-mobile` atau `digilh-sync`:
+
+- **Mobile (`digilh-mobile`)**:
+  ```bash
+  bun run install:mobile
+  bun run check:mobile   # flutter analyze
+  bun run test:mobile    # flutter test
+  ```
+- **Sync (`digilh-sync`)**:
+  - Salin `digilh-sync/settings.example.json` ke `digilh-sync/settings.json`.
+  ```bash
+  bun run install:sync
+  bun run dev:sync       # Development mode Electron + Vite
+  bun run build:sync     # Production build
+  ```
+
+### 6. Skrip Orkestrasi Root
 
 ```bash
 bun run check:api      # Biome + tsc di digilh-api
 bun run check:web      # Biome + tsc di digilh-web
-bun run check:sync     # Biome check di digilh-sync
-bun run check:mobile   # flutter analyze di digilh-mobile
 bun run check:caddy    # Validasi digilh-infra/Caddyfile
 bun run test:api       # Unit/integration test + coverage digilh-api
-bun run test:mobile    # Unit test digilh-mobile
+bun run check:sync     # (Opsional) Biome check di digilh-sync
+bun run check:mobile   # (Opsional) flutter analyze di digilh-mobile
+bun run test:mobile    # (Opsional) Unit test digilh-mobile
 ```
 
 ---
