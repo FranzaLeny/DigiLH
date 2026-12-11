@@ -12,6 +12,7 @@
 		"digilh-mobile/.dart_tool": true,
 		"**/*.db": true,
 		"**/*.db-*": true,
+		"**/temp": true,
 		"digilh-infra/caddy.exe": true
 	},
 	"files.watcherExclude": {
@@ -26,7 +27,8 @@
 		"digilh-mobile/build/**": true,
 		"digilh-mobile/.dart_tool/**": true,
 		"digilh-api/docs/**": true,
-		"digilh-sync/*.db*": true
+		"digilh-sync/*.db*": true,
+		"**/temp/**": true
 	},
 	"editor.fontFamily": "'Hack', 'Fira Code', Consolas, monospace",
 	"editor.fontSize": 14,
