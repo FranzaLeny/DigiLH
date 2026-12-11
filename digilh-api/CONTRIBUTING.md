@@ -167,7 +167,7 @@ Bila fitur memerlukan otorisasi berbasis hak akses peran (Role-Based Access Cont
 Setiap endpoint wajib memiliki 2 jenis dokumentasi yang selalu sinkron dengan kode implementasi:
 
 1. **Dokumentasi Markdown**:
-   Buat file di `docs/api-markdown/<domain>/<feature>/<feature>.md` dengan struktur urutan:
+   Buat file di `public/api-markdown/<domain>/<feature>/<feature>.md` dengan struktur urutan:
    - `## 1. List <Feature>`
    - `## 2. Get Detail <Feature>`
    - `## 3. Create <Feature>`
@@ -176,14 +176,14 @@ Setiap endpoint wajib memiliki 2 jenis dokumentasi yang selalu sinkron dengan ko
    - `## 6. Custom Endpoints` (jika ada)
 
 2. **Dokumentasi OpenAPI 3.1.0 (JSON)**:
-   Buat file di `docs/api-json/<domain>/<feature>/<feature>.json` menggunakan format OpenAPI 3.1.0 dengan indentasi TAB.
+   Buat file di `public/api-json/<domain>/<feature>/<feature>.json` menggunakan format OpenAPI 3.1.0 dengan indentasi TAB.
    Setelah itu, jalankan:
 
    ```bash
    bun openapi
    ```
 
-   Perintah ini akan menggabungkan spesifikasi seluruh endpoint ke dalam `docs/openapi.json`.
+   Perintah ini akan menggabungkan spesifikasi seluruh endpoint ke dalam `public/openapi.json`.
 
 ---
 
@@ -258,8 +258,8 @@ Pastikan seluruh item berikut telah dicek sebelum membuat Pull Request:
 - [ ] Skema diekspor di `src/modules/schema.ts` (schema, model, relations).
 - [ ] Rute didaftarkan di `src/routes.ts`.
 - [ ] Statement permission didaftarkan di `src/core/lib/auth-access.ts` jika route diproteksi.
-- [ ] Dokumentasi Markdown dibuat di `docs/api-markdown/<domain>/<feature>/`.
-- [ ] Dokumentasi OpenAPI JSON dibuat di `docs/api-json/<domain>/<feature>/` dan dijalankan `bun openapi`.
+- [ ] Dokumentasi Markdown dibuat di `public/api-markdown/<domain>/<feature>/`.
+- [ ] Dokumentasi OpenAPI JSON dibuat di `public/api-json/<domain>/<feature>/` dan dijalankan `bun openapi`.
 - [ ] Lolos validasi `bun run check` (0 Biome errors/warnings, 0 TypeScript errors).
 - [ ] Seluruh unit/integration test terkait berjalan sukses (`bun test`).
 - [ ] Tidak ada kredensial, API key, atau file `.env` yang ter-stage di git.

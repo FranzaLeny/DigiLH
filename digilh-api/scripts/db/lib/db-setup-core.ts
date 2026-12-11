@@ -1,7 +1,10 @@
 import { execSync } from 'node:child_process';
+import { resolve } from 'node:path';
 
 import { is } from 'drizzle-orm';
 import { getTableConfig, PgTable } from 'drizzle-orm/pg-core';
+import { drizzle } from 'drizzle-orm/postgres-js';
+import { migrate } from 'drizzle-orm/postgres-js/migrator';
 import type { Sql } from 'postgres';
 import postgres from 'postgres';
 
@@ -228,7 +231,7 @@ export const applySlugCollisionTrigger = async (sql: Sql): Promise<SlugTableInfo
 };
 
 export interface SetupDatabaseOptions {
-	pushSchema?: boolean;
+	schema?: 'push' | 'migrate' | 'none';
 	verbose?: boolean;
 	createDbIfNotExists?: boolean;
 	defaultDbUrl?: string;
@@ -241,7 +244,7 @@ export const setupDatabaseByUrl = async (
 	dbUrl: string,
 	options: SetupDatabaseOptions = {}
 ): Promise<void> => {
-	const { pushSchema = true, verbose = true, createDbIfNotExists = false, defaultDbUrl } = options;
+	const { schema = 'none', verbose = true, createDbIfNotExists = false, defaultDbUrl } = options;
 
 	const log = (msg: string) => {
 		if (verbose) {
@@ -278,21 +281,26 @@ export const setupDatabaseByUrl = async (
 	}
 
 	// 2. Hubungkan ke target database
-	const targetSql = postgres(dbUrl, { max: 5, onnotice: () => {} });
-
+	const targetSql = postgres(dbUrl, { max: 1, onnotice: () => {} });
 	try {
+		await targetSql`SET search_path TO public`;
 		log('2. Mengaktifkan ekstensi (pg_trgm, btree_gist, uuidv7)...');
 		await applyExtensions(targetSql);
 		log('   ✅ Ekstensi dan fungsi uuidv7() siap.');
 
 		// 3. Sinkronkan skema jika diminta
-		if (pushSchema) {
+		if (schema === 'push') {
 			log('3. Menyinkronkan skema database (drizzle-kit push)...');
 			execSync('bunx drizzle-kit push --force', {
 				env: { ...process.env, DB_URL: dbUrl },
 				stdio: 'inherit'
 			});
 			log('   ✅ Skema database berhasil disinkronkan.');
+		} else if (schema === 'migrate') {
+			log('3. Menyinkronkan skema database (drizzle-kit migrate)...');
+			const migrationsFolder = resolve(import.meta.dir, '../../../drizzle');
+			await migrate(drizzle(targetSql), { migrationsFolder });
+			log('   ✅ Skema database berhasil dimigrasi.');
 		}
 
 		// 4. Exclusion constraint

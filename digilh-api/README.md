@@ -61,7 +61,7 @@ Dokumentasi API saat server berjalan:
 
 - **Scalar UI**: `http://localhost:5000/` (atau sesuai `PORT`)
 - **OpenAPI JSON**: `http://localhost:5000/doc`
-- **Referensi Markdown Modul**: [docs/api-markdown/README.md](docs/api-markdown/README.md) · [Standard Errors](docs/api-markdown/common-errors.md)
+- **Referensi Markdown Modul**: [public/api-markdown/README.md](public/api-markdown/README.md) · [Standard Errors](public/api-markdown/common-errors.md)
 
 ---
 
@@ -78,7 +78,7 @@ Route (*.route.ts) -> Controller (*.controller.ts) -> Service (*.service.ts) -> 
 | `bun run check`                                    | Menjalankan Biome check & `tsc --noEmit`                              |
 | `bun run db setup` / `push` / `migrate` / `studio` | Manajemen skema & Drizzle Studio                                      |
 | `bun run seed`                                     | Seed data awal                                                        |
-| `bun run openapi`                                  | Regenerasi & gabung spesifikasi ke `docs/openapi.json`                |
+| `bun run openapi`                                  | Regenerasi & gabung spesifikasi ke `public/openapi.json`              |
 | `bun run test:ci`                                  | Menjalankan suite test (`digilh_test`) + laporan `coverage/lcov.info` |
 | `bun run build:vercel`                             | Build bundle Vercel Serverless ke `dist/`                             |
 

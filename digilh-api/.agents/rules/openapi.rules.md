@@ -2,7 +2,7 @@
 trigger: always_on
 ---
 
-API DOCUMENTATION JSON RULES (docs/api-json/<domain>/<feature>/<feature>.json)
+API DOCUMENTATION JSON RULES (public/api-json/<domain>/<feature>/<feature>.json)
 
 1. GENERAL & SPECIFICATION
 
@@ -63,4 +63,4 @@ API DOCUMENTATION JSON RULES (docs/api-json/<domain>/<feature>/<feature>.json)
 7. SYNC WORKFLOW
 
 * Update JSON on schema, endpoint, validation, or response changes.
-* Merge root spec via `bun openapi` (or `bun run scripts/openapi/merge.ts`) -> outputs to `docs/openapi.json`.
+* Merge root spec via `bun openapi` (or `bun run scripts/openapi/merge.ts`) -> outputs to `public/openapi.json`.

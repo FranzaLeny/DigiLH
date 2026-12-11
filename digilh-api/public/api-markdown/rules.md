@@ -4,7 +4,7 @@ All API documentation for **DigiLH API** must follow these strict standards to e
 
 ## File Location & Naming
 
-- **Path**: `docs/api-markdown/<domain>/<feature>/<feature-name>.md`
+- **Path**: `public/api-markdown/<domain>/<feature>/<feature-name>.md`
 - **Format**: Markdown (.md)
 - **Casing**: kebab-case for folders and file names.
 

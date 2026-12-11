@@ -48,7 +48,7 @@ MONOREPO ISSUES & PLANNING RULES (/issues/)
   - `3. Rencana Teknis & Implementasi`: detail perubahan teknis, perbaikan bug, refactor, atau penambahan test.
   - `4. Checklist Eksekusi & Verifikasi`: langkah berurutan dengan format `- [ ]` hingga seluruh quality gates lolos.
 - **Template Khusus Fitur Baru (`digilh-api`)**:
-  - `1. Target File & Registrasi`: 8 file modular di `src/modules/{domain}/{feature}/`, registrasi di `src/modules/schema.ts` dan `src/routes.ts`, docs di `docs/api-markdown/` dan `docs/api-json/`, serta test di `__tests__/{domain}/{feature}/{feature}.test.ts`.
+  - `1. Target File & Registrasi`: 8 file modular di `src/modules/{domain}/{feature}/`, registrasi di `src/modules/schema.ts` dan `src/routes.ts`, docs di `public/api-markdown/` dan `public/api-json/`, serta test di `__tests__/{domain}/{feature}/{feature}.test.ts`.
   - `2. Desain Database`: tabel `dt_{domain}_{feature}` (tanpa prefix master/mst), kolom `snake_case`, PK UUID v7 (`uuidv7()`), index `idx_*`, Drizzle relations, dan model types (`$inferSelect`, `$inferInsert`).
   - `3. Kontrak API & Validasi`: method, path Hono, permission `<resource:action>`, Zod schema, response raw (`{ id, ... }`, `{ items: [], meta: { ... } }`, `{ deleted: true }`), dan error shape `{ error: "ERROR_CODE", message: "Pesan Bahasa Indonesia" }`.
   - `4. Logika Service & Repository`: fungsi repository DB-centric (`db`/`tx`), fungsi service dengan validasi bisnis dan `db.transaction`, serta mapping error `UPPER_SNAKE_CASE`.
