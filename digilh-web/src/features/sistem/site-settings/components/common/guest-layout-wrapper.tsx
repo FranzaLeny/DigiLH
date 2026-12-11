@@ -67,7 +67,10 @@ export const GuestLayoutWrapper = async ({ children }: { children: React.ReactNo
 	};
 
 	return (
-		<div className='font-guest flex min-h-screen max-w-full flex-col antialiased'>
+		<div
+			className='font-guest flex min-h-screen max-w-full flex-col antialiased'
+			key='GuestLayoutWrapper'
+		>
 			<script
 				// biome-ignore lint/security/noDangerouslySetInnerHtml: <>
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}

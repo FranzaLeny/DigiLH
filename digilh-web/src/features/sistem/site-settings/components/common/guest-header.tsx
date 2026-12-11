@@ -2,7 +2,7 @@
 
 import { ClockIcon, LogInIcon, MegaphoneIcon, MenuIcon, XIcon } from 'lucide-react';
 import { usePathname } from 'next/navigation';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 
 import type { OrganisasiDetail } from '@/features/sistem/organisasi/types';
 import { Link } from '@/shared/components/ui/link';
@@ -62,7 +62,7 @@ const NavigationList = ({
 						: 'text-muted-foreground hover:text-foreground dark:hover:text-emerald-400'
 				}`}
 				href={link.href}
-				key={link.href}
+				key={link.href + link.sectionId}
 				onClick={handleClick}
 				prefetch={true}
 				scroll
@@ -149,7 +149,7 @@ export const GuestHeader = ({ organisasi }: { organisasi: OrganisasiDetail }) =>
 	const daerahDisplay = `Kabupaten ${organisasi?.kabupatenKota || 'Lembata'}`;
 
 	return (
-		<>
+		<Fragment key='header'>
 			{/* Top Official Announcement Bar (Collapses smoothly on scroll) */}
 			{organisasi?.pengumuman && !isDismissed && (
 				<aside
@@ -331,6 +331,6 @@ export const GuestHeader = ({ organisasi }: { organisasi: OrganisasiDetail }) =>
 					</SheetFooter>
 				</SheetContent>
 			</Sheet>
-		</>
+		</Fragment>
 	);
 };

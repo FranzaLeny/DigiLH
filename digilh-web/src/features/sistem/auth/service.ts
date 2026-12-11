@@ -21,9 +21,6 @@ export const getMePegawai = async (signal?: AbortSignal) => {
 };
 
 export const authClient = createAuthClient({
-	// baseURL:
-	// 	process.env.NEXT_PUBLIC_BETTER_AUTH_URL ||
-	// 	`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'}/auth`,
 	baseURL: buildUrl('/auth').toString(),
 	fetchOptions: { credentials: 'include', disableSignal: false },
 	sessionOptions: { refetchOnWindowFocus: true, refetchWhenOffline: true, refetchInterval: 60 * 15 },

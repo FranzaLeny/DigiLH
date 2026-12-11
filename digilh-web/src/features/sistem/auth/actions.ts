@@ -29,6 +29,17 @@ export const deleteAvatar = async (key: string) => {
 	}
 };
 
+const isMatchingSessionCookie = (cookieName: string, tokenName: string) => {
+	return (
+		cookieName === tokenName ||
+		cookieName === `__Secure-${tokenName}` ||
+		cookieName === `__Host-${tokenName}` ||
+		cookieName.startsWith(`${tokenName}.`) ||
+		cookieName.startsWith(`__Secure-${tokenName}.`) ||
+		cookieName.startsWith(`__Host-${tokenName}.`)
+	);
+};
+
 export const getServerSession = async () => {
 	try {
 		const nextCookie = await cookies();
@@ -36,7 +47,7 @@ export const getServerSession = async () => {
 		const cookieStore = nextCookie.getAll();
 		let token = '';
 		cookieStore.forEach((cookie) => {
-			const isTokenName = !!sessionTokenName && cookie.name.includes(sessionTokenName);
+			const isTokenName = isMatchingSessionCookie(cookie.name, sessionTokenName);
 
 			if (isTokenName && cookie.value?.trim()) {
 				token = cookie.value;
@@ -51,7 +62,6 @@ export const getServerSession = async () => {
 			'/auth/get-session',
 			{ headers: { Authorization: `bearer ${token}` } }
 		);
-
 		return res;
 	} catch {
 		return null;

@@ -45,6 +45,6 @@ DIGILH API - AGENT RULES & ARCHITECTURE GUIDE
 - 8 modular files complete per feature.
 - Pure arrow functions, individual named exports, no object/default exports.
 - Schema registered in `src/modules/schema.ts`, routes in `src/routes.ts`.
-- Docs updated: Markdown in `docs/api-markdown/` and JSON in `docs/api-json/`.
+- Docs updated: Markdown in `public/api-markdown/` and JSON in `public/api-json/`.
 - Run `bun openapi` and verify `bun run check` passes with 0 errors.
 - Commit message: `<type>(<scope>): <pesan Bahasa Indonesia>`.

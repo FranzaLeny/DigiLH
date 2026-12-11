@@ -4979,7 +4979,7 @@
 		}
 	},
 	"security": [{ "apiKeyCookie": [], "bearerAuth": [] }],
-	"servers": [{ "url": "" }],
+	"servers": [{ "url": "https://digilh.local/auth" }],
 	"tags": [
 		{ "description": "Endpoints for sign-in and sign-out operations", "name": "Auth  (Sign)" },
 		{

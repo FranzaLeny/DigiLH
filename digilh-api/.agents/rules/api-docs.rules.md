@@ -2,7 +2,7 @@
 trigger: always_on
 ---
 
-API DOCUMENTATION RULES (docs/api-markdown/<domain>/<feature>/<feature>.md)
+API DOCUMENTATION RULES (public/api-markdown/<domain>/<feature>/<feature>.md)
 
 1. STRUCTURE & ORDER
 

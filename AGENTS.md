@@ -2,7 +2,7 @@ DIGILH MONOREPO — AI AGENT & WORKSPACE GUIDE
 
 1. WORKSPACE MAP
 
-- Monorepo Root: `.` (README global: `README.md`, daftar issue lokal/gitignored: `issues/`)
+- Monorepo Root: `.` (README global: `README.md`, dokumentasi & analisis lintas app: `docs/`, script lokal non-setup/non-runtime gitignored: `scripts/`, daftar issue lokal/gitignored: `issues/`)
 - `digilh-api/`: Backend REST API (Bun `1.4.4`, Hono, Drizzle ORM, PostgreSQL 18, Biome `2.6.7`) -> Baca `digilh-api/AGENTS.md` & `digilh-api/.agents/rules/`
 - `digilh-web/`: Portal Web & Admin Dashboard (Bun `1.4.4`, Next.js 16, React 19, Tailwind CSS v4, Shadcn UI, Biome `2.6.10`) -> Baca `digilh-web/AGENTS.md` & `digilh-web/.agents/rules/`
 - `digilh-mobile/`: Aplikasi Presensi Android (Flutter `stable`, Riverpod, GoRouter, Dio, `sqflite`) -> Baca `digilh-mobile/AGENTS.md` & `digilh-mobile/.agents/rules/`
@@ -34,3 +34,12 @@ DIGILH MONOREPO — AI AGENT & WORKSPACE GUIDE
 - `digilh-mobile`: `flutter analyze` dan `flutter test` (di `digilh-mobile/`)
 - `digilh-sync`: `npx biome check .` dan `npm run build` (di `digilh-sync/`)
 - `digilh-infra`: `digilh-infra/caddy.exe validate --config digilh-infra/Caddyfile`
+
+5. STANDARD FOLDER BUILD, OUTPUT & TEST
+
+- Build & Output:
+  - Aplikasi JS/TS (`digilh-api`, `digilh-sync`): wajib memakai `dist/` (`digilh-sync` memisahkan `dist/bundle/` dan `dist/release/`).
+  - Pengecualian framework: `digilh-web` memakai `.next/` (Next.js/Vercel) dan `digilh-mobile` memakai `build/` (Flutter SDK).
+- Test & Coverage:
+  - Aplikasi JS/TS (`digilh-api`, `digilh-web`, `digilh-sync`): memakai `__tests__/` dan `coverage/`.
+  - `digilh-mobile`: memakai `test/` (konvensi Flutter SDK).

@@ -244,7 +244,7 @@ if (openAPISchema.paths[signInUsernamePath]?.post?.requestBody?.content?.['appli
 }
 
 const jsonString = JSON.stringify(openAPISchema, null, 2);
-const targetPath = './docs/api-json/sistem/auth/better-auth.json';
+const targetPath = './public/api-json/sistem/auth/better-auth.json';
 
 await write(targetPath, jsonString);
 

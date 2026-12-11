@@ -1,9 +1,9 @@
 appId: id.my.dlhlembata.digilh-sync
 productName: DigiLH Sync
 directories:
-  output: dist
+  output: dist/release
 files:
-  - "out/**/*"
+  - "dist/bundle/**/*"
   - "settings.json"
   - "drizzle/**/*"
 extraResources:

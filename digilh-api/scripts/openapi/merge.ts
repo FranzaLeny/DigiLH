@@ -19,8 +19,8 @@ async function walkDir(dir: string): Promise<string[]> {
 }
 
 async function mergeOpenapi() {
-	const dir = path.join(process.cwd(), 'docs', 'api-json');
-	const outPath = path.join(process.cwd(), 'docs', 'openapi.json');
+	const dir = path.join(process.cwd(), 'public', 'api-json');
+	const outPath = path.join(process.cwd(), 'public', 'openapi.json');
 
 	const jsonFiles = await walkDir(dir);
 

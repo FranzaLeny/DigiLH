@@ -7,6 +7,7 @@ import { defineConfig } from 'electron-vite';
 export default defineConfig({
 	main: {
 		build: {
+			outDir: 'dist/bundle/main',
 			rollupOptions: {
 				external: ['electron', '@libsql/client'],
 				input: { index: resolve(__dirname, 'electron/main.ts') },
@@ -17,6 +18,7 @@ export default defineConfig({
 	},
 	preload: {
 		build: {
+			outDir: 'dist/bundle/preload',
 			rollupOptions: {
 				external: ['electron'],
 				input: { index: resolve(__dirname, 'electron/preload.ts') },
@@ -27,7 +29,10 @@ export default defineConfig({
 	},
 	renderer: {
 		root: '.',
-		build: { rollupOptions: { input: { index: resolve(__dirname, 'index.html') } } },
+		build: {
+			outDir: 'dist/bundle/renderer',
+			rollupOptions: { input: { index: resolve(__dirname, 'index.html') } }
+		},
 		resolve: { alias: { '@': resolve(__dirname, 'src'), '@shared': resolve(__dirname, 'shared') } },
 		plugins: [react(), tailwindcss()]
 	}
