@@ -3,8 +3,8 @@ DIGILH MONOREPO — AI AGENT & WORKSPACE GUIDE
 1. WORKSPACE MAP
 
 - Monorepo Root: `.` (README global: `README.md`, dokumentasi & analisis lintas app: `docs/`, script lokal non-setup/non-runtime gitignored: `scripts/`, daftar issue lokal/gitignored: `issues/`)
-- `digilh-api/`: Backend REST API (Bun `1.4.4`, Hono, Drizzle ORM, PostgreSQL 18, Biome `2.6.7`) -> Baca `digilh-api/AGENTS.md` & `digilh-api/.agents/rules/`
-- `digilh-web/`: Portal Web & Admin Dashboard (Bun `1.4.4`, Next.js 16, React 19, Tailwind CSS v4, Shadcn UI, Biome `2.6.10`) -> Baca `digilh-web/AGENTS.md` & `digilh-web/.agents/rules/`
+- `digilh-api/`: Backend REST API (Bun `1.4.5`, Hono, Drizzle ORM, PostgreSQL 18, Biome `2.6.10`) -> Baca `digilh-api/AGENTS.md` & `digilh-api/.agents/rules/`
+- `digilh-web/`: Portal Web & Admin Dashboard (Bun `1.4.5`, Next.js 16, React 19, Tailwind CSS v4, Shadcn UI, Biome `2.6.10`) -> Baca `digilh-web/AGENTS.md` & `digilh-web/.agents/rules/`
 - `digilh-mobile/`: Aplikasi Presensi Android (Flutter `stable`, Riverpod, GoRouter, Dio, `sqflite`) -> Baca `digilh-mobile/AGENTS.md` & `digilh-mobile/.agents/rules/`
 - `digilh-sync/`: Desktop Scraper & Sync SIPD (Electron 45, Vite 8, React 19, Drizzle + `@libsql/client`, Biome `2.6.4`) -> Baca `digilh-sync/AGENTS.md` & `digilh-sync/.agents/rules/`
 - `digilh-infra/`: Reverse proxy lokal (`Caddyfile` untuk `https://digilh.local`) -> Baca `digilh-infra/README.md`
