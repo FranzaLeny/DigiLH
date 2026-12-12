@@ -3,11 +3,10 @@ name: Monorepo CI
 on:
   pull_request:
     branches: [dev, main]
-  push:
-    branches: [dev, main]
+  workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pull-requests: write
 
 concurrency:
@@ -25,9 +24,9 @@ jobs:
       sync: ${{ steps.filter.outputs.sync }}
     steps:
       - name: Enforce PR Source Branch Policy for main
-        if: ${{ github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref != 'dev' }}
+        if: ${{ github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref != 'dev' && !startsWith(github.head_ref, 'hotfix/') }}
         run: |
-          echo "::error::PR ke branch 'main' HANYA diizinkan dari branch 'dev' (source saat ini: '${{ github.head_ref }}'). Ajukan PR ke branch 'dev' terlebih dahulu."
+          echo "::error::PR ke branch 'main' HANYA diizinkan dari branch 'dev' atau 'hotfix/*' (source saat ini: '${{ github.head_ref }}'). Ajukan PR ke branch 'dev' terlebih dahulu."
           exit 1
 
       - uses: actions/checkout@v4
@@ -37,15 +36,35 @@ jobs:
           filters: |
             api:
               - 'digilh-api/**'
+              - '!digilh-api/README.md'
+              - '!digilh-api/AGENTS.md'
+              - '!digilh-api/CONTRIBUTING.md'
+              - '!digilh-api/.agents/**'
+              - '!digilh-api/.vscode/**'
               - '.github/workflows/api-ci.yml'
             web:
               - 'digilh-web/**'
+              - '!digilh-web/README.md'
+              - '!digilh-web/AGENTS.md'
+              - '!digilh-web/CONTRIBUTING.md'
+              - '!digilh-web/.agents/**'
+              - '!digilh-web/.vscode/**'
               - '.github/workflows/web-ci.yml'
             mobile:
               - 'digilh-mobile/**'
+              - '!digilh-mobile/README.md'
+              - '!digilh-mobile/AGENTS.md'
+              - '!digilh-mobile/CONTRIBUTING.md'
+              - '!digilh-mobile/.agents/**'
+              - '!digilh-mobile/.vscode/**'
               - '.github/workflows/mobile-ci.yml'
             sync:
               - 'digilh-sync/**'
+              - '!digilh-sync/README.md'
+              - '!digilh-sync/AGENTS.md'
+              - '!digilh-sync/CONTRIBUTING.md'
+              - '!digilh-sync/.agents/**'
+              - '!digilh-sync/.vscode/**'
               - '.github/workflows/sync-ci.yml'
 
   api-ci:
@@ -60,6 +79,8 @@ jobs:
     needs: changes
     if: ${{ needs.changes.outputs.web == 'true' }}
     uses: ./.github/workflows/web-ci.yml
+    with:
+      run_build: ${{ github.event_name != 'pull_request' || github.base_ref == 'main' }}
     secrets: inherit
 
   mobile-ci:
@@ -74,6 +95,8 @@ jobs:
     needs: changes
     if: ${{ needs.changes.outputs.sync == 'true' }}
     uses: ./.github/workflows/sync-ci.yml
+    with:
+      run_build: ${{ github.event_name != 'pull_request' || github.base_ref == 'main' }}
     secrets: inherit
 
   ci-gate:
@@ -101,3 +124,22 @@ jobs:
               exit 1
             fi
           done
+
+      - name: Auto-Merge PR to dev
+        if: ${{ github.event_name == 'pull_request' && github.base_ref == 'dev' && github.event.pull_request.draft == false }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          MERGEABLE=$(gh pr view "$PR_NUMBER" --repo "${{ github.repository }}" --json mergeable --jq '.mergeable')
+          if [ "$MERGEABLE" = "CONFLICTING" ]; then
+            echo "PR #$PR_NUMBER memiliki konflik dengan dev. Auto-merge dilewati."
+            exit 0
+          fi
+
+          if [ "$HEAD_REF" = "main" ]; then
+            gh pr merge "$PR_NUMBER" --repo "${{ github.repository }}" --auto --merge
+          else
+            gh pr merge "$PR_NUMBER" --repo "${{ github.repository }}" --auto --merge --delete-branch
+          fi

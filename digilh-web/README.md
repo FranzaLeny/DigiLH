@@ -2,7 +2,7 @@
 
 > Bagian dari monorepo **[DigiLH](../README.md)**. Untuk matriks status fitur lengkap lintas aplikasi dan panduan alur Git monorepo, lihat [README.md root](../README.md).
 
-Aplikasi web resmi dan dashboard administrasi **DigiLH** berbasis **Next.js 16 (App Router) + React 19 + Tailwind CSS v4 + Shadcn UI + TanStack Query v5** dengan arsitektur **Feature-Driven**.
+Aplikasi web resmi dan dashboard administrasi **DigiLH** berbasis **Next.js (App Router) + React + Tailwind CSS + Shadcn UI + TanStack Query** dengan arsitektur **Feature-Driven**.
 
 ---
 
@@ -18,12 +18,21 @@ Aplikasi web resmi dan dashboard administrasi **DigiLH** berbasis **Next.js 16 (
 
 ## Teknologi & Struktur Folder
 
-| Komponen               | Teknologi                                                                    |
-| ---------------------- | ---------------------------------------------------------------------------- |
-| Framework & UI         | Next.js `16.5.0`, React `19.3.1`, Tailwind CSS `v4.3.5`, Shadcn UI + Base UI |
-| State, Form & Validasi | TanStack Query v5, React Hook Form, Zod v4 (`zod/mini`)                      |
-| Peta, Editor & Dokumen | Leaflet + Turf.js, Tiptap, ExcelJS + Web Worker, Docxtemplater               |
-| Runtime & Quality      | Bun `1.4.4`, TypeScript `7.0.2`, Biome `2.6.10`                              |
+[![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=next.js&logoColor=white)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38BDF8?style=flat-square&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![Bun](https://img.shields.io/badge/Bun-F472B6?style=flat-square&logo=bun&logoColor=white)](https://bun.sh/)
+[![Biome](https://img.shields.io/badge/Biome-60A5FA?style=flat-square&logo=biome&logoColor=white)](https://biomejs.dev/)
+[![Shadcn UI](https://img.shields.io/badge/Shadcn_UI-000000?style=flat-square)](https://ui.shadcn.com/)
+[![TanStack Query](https://img.shields.io/badge/TanStack_Query-FF4154?style=flat-square&logo=reactquery&logoColor=white)](https://tanstack.com/query/latest)
+
+| Komponen               | Teknologi                                              |
+| ---------------------- | ------------------------------------------------------ |
+| Framework & UI         | Next.js, React, Tailwind CSS, Shadcn UI + Base UI      |
+| State, Form & Validasi | TanStack Query, React Hook Form, Zod (`zod/mini`)      |
+| Peta, Editor & Dokumen | Leaflet + Turf.js, Tiptap, ExcelJS + Web Worker, Docxtemplater |
+| Runtime & Quality      | Bun, TypeScript, Biome                                 |
 
 ```text
 digilh-web/src/

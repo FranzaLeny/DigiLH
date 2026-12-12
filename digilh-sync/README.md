@@ -17,6 +17,17 @@ Aplikasi desktop berbasis **Electron + React + TypeScript + SQLite (Drizzle ORM 
 
 ---
 
+## Teknologi & Struktur Folder
+
+[![Electron](https://img.shields.io/badge/Electron-47848F?style=flat-square&logo=electron&logoColor=white)](https://www.electronjs.org/)
+[![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38BDF8?style=flat-square&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![Drizzle ORM](https://img.shields.io/badge/Drizzle_ORM-C5F74F?style=flat-square&logo=drizzle&logoColor=black)](https://orm.drizzle.team/)
+[![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+[![Biome](https://img.shields.io/badge/Biome-60A5FA?style=flat-square&logo=biome&logoColor=white)](https://biomejs.dev/)
+
 ## Arsitektur & Struktur Folder
 
 ```text
@@ -51,7 +62,7 @@ Sesuaikan parameter pada `settings.json` (`id_daerah`, URL target, `batch_size`,
 | `npm run dev` | Menjalankan aplikasi Electron dalam mode pengembangan (`electron-vite dev`) |
 | `npm run build` | Mem-build bundle main, preload, dan renderer (`electron-vite build`) |
 | `npm run build:win` / `build:portable` | Mem-build installer / portable Windows via `electron-builder` |
-| `npx biome check .` | Linting dan pemeriksaan format kode dengan Biome `2.6.4` |
+| `npx biome check .` | Linting dan pemeriksaan format kode dengan Biome |
 | `npm run tsc:check` | Typecheck TypeScript (`tsc --noEmit`) |
 | `npm run db` | Menjalankan utility database (`bun scripts/db.ts`) |
 

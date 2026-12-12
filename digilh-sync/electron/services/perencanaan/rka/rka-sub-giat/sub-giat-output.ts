@@ -210,7 +210,7 @@ export const syncRkaSubGiatOutput = async (params: SyncRkaSubGiatOutputParams) =
 				target: item.target?.trim() || null,
 				satuan: item.satuan?.trim() || null,
 				targetTeks: item.targetTeks?.trim() || null,
-				sipdId: item.idOutputBl || null
+				sipdId: item.idOutputBl
 			};
 		});
 
