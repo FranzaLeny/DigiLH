@@ -47,7 +47,9 @@ const nextConfig: NextConfig = {
 		imageSizes: [100, 250, 300, 400, 500, 600, 900, 1000, 1200],
 		remotePatterns: IMG_REMOTE_PATTERNS
 	},
-	compiler: { removeConsole: process.env.NODE_ENV !== 'development' },
+	compiler: {
+		removeConsole: process.env.NODE_ENV !== 'development' ? { exclude: ['info'] } : false
+	},
 	headers: async () => {
 		const noIndexHeaders = [{ key: 'X-Robots-Tag', value: NO_INDEX_HEADER_VALUE }];
 		const staticAssetsCacheRule = {
