@@ -2,6 +2,11 @@ name: Web CI
 
 on:
   workflow_call:
+    inputs:
+      run_build:
+        required: false
+        type: boolean
+        default: true
   workflow_dispatch:
 
 defaults:
@@ -19,7 +24,15 @@ jobs:
       - name: Setup Bun
         uses: oven-sh/setup-bun@v1
         with:
-          bun-version: 1.4.4
+          bun-version: 1.4.5
+
+      - name: Cache Bun dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-web-${{ hashFiles('digilh-web/bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-web-
 
       - name: Install Dependencies
         run: bun install
@@ -28,6 +41,7 @@ jobs:
         run: bun run check
 
       - name: Run Build
+        if: ${{ inputs.run_build }}
         run: bun run build
         env:
           NEXT_PUBLIC_API_URL: https://api.digilh.local

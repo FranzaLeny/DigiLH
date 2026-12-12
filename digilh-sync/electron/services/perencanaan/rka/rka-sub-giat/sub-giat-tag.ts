@@ -194,7 +194,7 @@ export const syncRkaSubGiatTag = async (params: SyncRkaSubGiatTagParams) => {
 				{ id_jadwal: item.idJadwal, id_sub_giat: item.idSubGiat, suffix: item.idLabelGiat }
 			);
 
-			return { id, rkaSubGiatId, tag: item.namaLabelGiat || null, sipdId: item.idLabelGiat || null };
+			return { id, rkaSubGiatId, tag: item.namaLabelGiat || null, sipdId: item.idLabelGiat };
 		});
 
 		const validData = SyncRkaSubGiatTagSchema.array().parse(payload);

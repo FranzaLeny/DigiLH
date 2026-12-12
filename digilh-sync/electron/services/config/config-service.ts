@@ -1,5 +1,6 @@
-import { db } from '@electron/db/connection';
+import { client, db } from '@electron/db/connection';
 import { configTable } from '@electron/db/schema';
+import { analyzeDatabase, vacuumDatabase } from '@electron/utils/db-maintenance';
 import { inArray, sql } from 'drizzle-orm';
 
 export type GetConfigParams = string | string[] | { key?: string; keys?: string[] };
@@ -84,15 +85,11 @@ export const setConfig = async (params: SetConfigParams | SetConfigParams[], val
 };
 
 export const vacuumDb = async (params?: { full?: boolean }) => {
-	const { client } = await import('@electron/db/connection');
-	const { vacuumDatabase } = await import('@electron/utils/db-maintenance');
 	await vacuumDatabase(client, params?.full ?? false);
 	return { success: true };
 };
 
 export const optimizeDb = async () => {
-	const { client } = await import('@electron/db/connection');
-	const { analyzeDatabase } = await import('@electron/utils/db-maintenance');
 	await analyzeDatabase(client);
 	return { success: true };
 };

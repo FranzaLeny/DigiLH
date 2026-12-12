@@ -22,7 +22,7 @@ export const createPresensiLogsHandler = factory.createHandlers(
 	zValidator('json', PresensiLogsCreateSchema, 'Membuat Presensi'),
 	async (c) => {
 		const data = c.req.valid('json');
-		const rawJson = await c.req.json();
+		const rawJson = await c.req.json<{ logs: unknown }>();
 		const session = c.get('session');
 		const result = await createPresensiLogs(data, rawJson.logs, session);
 

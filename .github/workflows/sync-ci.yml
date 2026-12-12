@@ -2,6 +2,11 @@ name: Sync CI
 
 on:
   workflow_call:
+    inputs:
+      run_build:
+        required: false
+        type: boolean
+        default: true
   workflow_dispatch:
 
 defaults:
@@ -20,9 +25,14 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: "26"
           cache: "npm"
           cache-dependency-path: digilh-sync/package-lock.json
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v1
+        with:
+          bun-version: 1.4.5
 
       - name: Install dependencies
         run: npm ci
@@ -30,12 +40,9 @@ jobs:
       - name: Prepare settings.json from template
         run: cp settings.example.json settings.json
 
-      - name: Run Biome Check
-        run: npx biome check .
-
-      - name: Run TypeScript Check (non-blocking for pre-existing rka-sub-giat errors)
-        continue-on-error: true
-        run: npx tsc --noEmit
+      - name: Run Check (Biome + TypeScript)
+        run: bun run check
 
       - name: Build Electron Vite Bundle
+        if: ${{ inputs.run_build }}
         run: npm run build

@@ -1,5 +1,3 @@
-process.env.ELECTRON_DISABLE_SECURITY_WARNINGS = 'true';
-
 import { join } from 'node:path';
 
 import { getErrorMessage } from '@shared/utils/error';

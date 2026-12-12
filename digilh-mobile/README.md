@@ -18,7 +18,14 @@ Aplikasi presensi pegawai berbasis **Flutter** untuk ekosistem **DigiLH** (`pack
 
 ## Teknologi & Struktur Folder
 
-- **Framework**: Flutter `stable` (Dart SDK `^3.12.2`)
+[![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev/)
+[![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white)](https://dart.dev/)
+[![Riverpod](https://img.shields.io/badge/Riverpod-00A8E8?style=flat-square)](https://riverpod.dev/)
+[![GoRouter](https://img.shields.io/badge/GoRouter-02569B?style=flat-square)](https://pub.dev/packages/go_router)
+[![Dio](https://img.shields.io/badge/Dio-02569B?style=flat-square)](https://pub.dev/packages/dio)
+[![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+
+- **Framework**: Flutter & Dart
 - **State & Routing**: `flutter_riverpod`, `go_router`
 - **Network & Storage**: `dio`, `sqflite`, `flutter_secure_storage`
 - **Geolokasi & Kamera**: `geolocator`, `camera`, `google_mlkit_face_detection`, `permission_handler`, `connectivity_plus`
