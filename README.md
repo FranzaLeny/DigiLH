@@ -31,12 +31,12 @@ flowchart TD
 
 | Direktori | Peran | Stack Utama | Dokumentasi Khusus |
 | --- | --- | --- | --- |
-| `digilh-api/` | Backend RESTful API, OpenAPI, Auth & DB Drizzle | Bun, Hono, PostgreSQL, Drizzle, Better Auth | [digilh-api/README.md](digilh-api/README.md) |
-| `digilh-web/` | Portal Publik, Dashboard Admin, Keuangan & Laboratorium | Bun, Next.js, React, Tailwind CSS, Shadcn UI | [digilh-web/README.md](digilh-web/README.md) |
-| `digilh-mobile/` | Aplikasi Presensi Pegawai (Geofencing & Selfie) | Flutter (`digilh_mobile`), Riverpod, GoRouter, Dio, SQLite | [digilh-mobile/README.md](digilh-mobile/README.md) |
-| `digilh-sync/` | Aplikasi Desktop Scraper, Staging & Sinkronisasi SIPD | Electron, React, Vite, `@libsql/client`, Drizzle | [digilh-sync/README.md](digilh-sync/README.md) |
-| `digilh-infra/` | Opsional: contoh reverse proxy lokal (`digilh.local`) & pengelola PostgreSQL portable; lintas subdomain cukup pakai `BETTER_AUTH_DOMAIN` | Caddy, [Caddyfile](digilh-infra/Caddyfile) | [digilh-infra/README.md](digilh-infra/README.md) |
-| `issues/` | Daftar backlog & catatan teknis lokal lintas proyek (gitignored) | Markdown lokal terpusat | — |
+| `digilh-api/` | Backend RESTful API, OpenAPI, Auth & DB Drizzle | [![Bun](https://img.shields.io/badge/Bun-F472B6?style=flat-square&logo=bun&logoColor=white)](https://bun.sh/) [![Hono](https://img.shields.io/badge/Hono-E36002?style=flat-square&logo=hono&logoColor=white)](https://hono.dev/) [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://www.postgresql.org/) [![Drizzle ORM](https://img.shields.io/badge/Drizzle_ORM-C5F74F?style=flat-square&logo=drizzle&logoColor=black)](https://orm.drizzle.team/) [![Better Auth](https://img.shields.io/badge/Better_Auth-000000?style=flat-square)](https://www.better-auth.com/) | [digilh-api/README.md](digilh-api/README.md) |
+| `digilh-web/` | Portal Publik, Dashboard Admin, Keuangan & Laboratorium | [![Bun](https://img.shields.io/badge/Bun-F472B6?style=flat-square&logo=bun&logoColor=white)](https://bun.sh/) [![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=next.js&logoColor=white)](https://nextjs.org/) [![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/) [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38BDF8?style=flat-square&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/) [![Shadcn UI](https://img.shields.io/badge/Shadcn_UI-000000?style=flat-square)](https://ui.shadcn.com/) | [digilh-web/README.md](digilh-web/README.md) |
+| `digilh-mobile/` | Aplikasi Presensi Pegawai (Geofencing & Selfie) | [![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev/) [![Riverpod](https://img.shields.io/badge/Riverpod-00A8E8?style=flat-square)](https://riverpod.dev/) [![GoRouter](https://img.shields.io/badge/GoRouter-02569B?style=flat-square)](https://pub.dev/packages/go_router) [![Dio](https://img.shields.io/badge/Dio-02569B?style=flat-square)](https://pub.dev/packages/dio) [![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)](https://www.sqlite.org/) | [digilh-mobile/README.md](digilh-mobile/README.md) |
+| `digilh-sync/` | Aplikasi Desktop Scraper, Staging & Sinkronisasi SIPD | [![Electron](https://img.shields.io/badge/Electron-47848F?style=flat-square&logo=electron&logoColor=white)](https://www.electronjs.org/) [![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/) [![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/) [![Drizzle ORM](https://img.shields.io/badge/Drizzle_ORM-C5F74F?style=flat-square&logo=drizzle&logoColor=black)](https://orm.drizzle.team/) [![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)](https://www.sqlite.org/) | [digilh-sync/README.md](digilh-sync/README.md) |
+| `digilh-infra/` | Opsional: contoh reverse proxy lokal (`digilh.local`) & pengelola PostgreSQL portable; lintas subdomain cukup pakai `BETTER_AUTH_DOMAIN` | [![Caddy](https://img.shields.io/badge/Caddy-1F88C0?style=flat-square&logo=caddy&logoColor=white)](https://caddyserver.com/) [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://www.postgresql.org/) | [digilh-infra/README.md](digilh-infra/README.md) |
+| `issues/` | Daftar backlog & catatan teknis lokal lintas proyek (gitignored) | [![Markdown](https://img.shields.io/badge/Markdown-000000?style=flat-square&logo=markdown&logoColor=white)](https://www.markdownguide.org/) | — |
 
 ---
 
@@ -139,11 +139,11 @@ Fokus utama setup awal adalah **Infra (PostgreSQL + Caddy)**, **API (`digilh-api
 ### 1. Prasyarat
 
 - **Wajib (Infra, API & Web)**:
-  - **Bun** `1.4.4` (untuk `digilh-api`, `digilh-web`, dan script orchestrator root)
-  - **PostgreSQL** (PostgreSQL lokal/cloud di Linux/macOS/Windows, atau binary portable di `digilh-infra/postgres/` khusus Windows via [digilh-infra/README.md](digilh-infra/README.md))
+  - **Bun** `1.4.5` (untuk `digilh-api`, `digilh-web`, dan script orchestrator root)
+  - **PostgreSQL** `18` (PostgreSQL lokal/cloud di Linux/macOS/Windows, atau binary portable di `digilh-infra/postgres/` khusus Windows via [digilh-infra/README.md](digilh-infra/README.md))
 - **Opsional (Jika Dibutuhkan)**:
   - **Caddy** `v2.10+` (`caddy` di Linux/macOS atau `digilh-infra/caddy.exe` di Windows) — menjalankan API & Web di satu domain lokal `https://digilh.local` tanpa mengandalkan `BETTER_AUTH_DOMAIN` lintas subdomain ([digilh-infra/README.md](digilh-infra/README.md))
-  - **Node.js** `22+` & **npm** (untuk `digilh-sync`)
+  - **Node.js** `26` & **npm** (untuk `digilh-sync`)
   - **Flutter SDK** `stable` + Android SDK / Java 21 (untuk `digilh-mobile`)
 
 ### 2. Setup Pertama Kali (Infra, API & Web)

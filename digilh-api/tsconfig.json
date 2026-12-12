@@ -3,7 +3,7 @@
 		"lib": ["ESNext"],
 		"target": "ESNext",
 		"moduleDetection": "force",
-		"module": "es2022",
+		"module": "ESNext",
 		"moduleResolution": "bundler",
 		"jsx": "react-jsx",
 		"allowJs": true,

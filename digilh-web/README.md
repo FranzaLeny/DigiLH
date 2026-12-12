@@ -27,12 +27,12 @@ Aplikasi web resmi dan dashboard administrasi **DigiLH** berbasis **Next.js (App
 [![Shadcn UI](https://img.shields.io/badge/Shadcn_UI-000000?style=flat-square)](https://ui.shadcn.com/)
 [![TanStack Query](https://img.shields.io/badge/TanStack_Query-FF4154?style=flat-square&logo=reactquery&logoColor=white)](https://tanstack.com/query/latest)
 
-| Komponen               | Teknologi                                              |
-| ---------------------- | ------------------------------------------------------ |
-| Framework & UI         | Next.js, React, Tailwind CSS, Shadcn UI + Base UI      |
-| State, Form & Validasi | TanStack Query, React Hook Form, Zod (`zod/mini`)      |
+| Komponen               | Teknologi                                                      |
+| ---------------------- | -------------------------------------------------------------- |
+| Framework & UI         | Next.js, React, Tailwind CSS, Shadcn UI + Base UI              |
+| State, Form & Validasi | TanStack Query, React Hook Form, Zod (`zod/mini`)              |
 | Peta, Editor & Dokumen | Leaflet + Turf.js, Tiptap, ExcelJS + Web Worker, Docxtemplater |
-| Runtime & Quality      | Bun, TypeScript, Biome                                 |
+| Runtime & Quality      | Bun, TypeScript, Biome                                         |
 
 ```text
 digilh-web/src/
