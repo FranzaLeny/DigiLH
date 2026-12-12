@@ -9,10 +9,10 @@
 		"build:win": "electron-vite build && electron-builder --win",
 		"build:portable": "electron-vite build && electron-builder --win portable",
 		"build:mac": "npm run build && electron-builder --mac --config",
-		"check": "biome check --write . && tsc --noEmit",
+		"check": "biome check --write . && tsc --noEmit --incremental false",
 		"lint": "biome check .",
 		"db": "bun scripts/db.ts",
-		"tsc:check": "tsc --noEmit",
+		"tsc:check": "tsc --noEmit --incremental false",
 		"postinstall": "electron-builder install-app-deps"
 	},
 	"dependencies": {

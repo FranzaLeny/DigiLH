@@ -1,0 +1,37 @@
+name: Hotfix Back-Merge to Dev
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  back-merge-to-dev:
+    name: Create Back-Merge PR (main -> dev)
+    if: ${{ github.event.pull_request.merged == true && startsWith(github.event.pull_request.head.ref, 'hotfix/') }}
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Create PR from main to dev
+        run: |
+          EXISTING_PR=$(gh pr list --repo "${{ github.repository }}" --base dev --head main --state open --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING_PR" ]; then
+            echo "PR back-merge main -> dev sudah ada (#$EXISTING_PR)."
+            exit 0
+          fi
+
+          gh pr create \
+            --repo "${{ github.repository }}" \
+            --base dev \
+            --head main \
+            --title "chore(monorepo): back-merge hotfix dari main ke dev (#${{ github.event.pull_request.number }})" \
+            --body "## Ringkasan
+          Sinkronisasi otomatis perbaikan hotfix \`${{ github.event.pull_request.head.ref }}\` (PR #${{ github.event.pull_request.number }}) yang sudah di-merge ke \`main\` agar branch \`dev\` tetap sinkron.
+
+          ## Catatan Tambahan
+          - Jika terdapat konflik dengan \`dev\`, buat branch \`chore/sync-hotfix-to-dev\` dari \`origin/dev\`, jalankan \`git merge origin/main\`, selesaikan konflik, lalu ajukan PR ke \`dev\`."

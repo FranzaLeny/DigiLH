@@ -6,6 +6,9 @@ on:
       - main
     paths:
       - 'digilh-mobile/**'
+      - '!digilh-mobile/README.md'
+      - '!digilh-mobile/AGENTS.md'
+      - '!digilh-mobile/.agents/**'
   workflow_dispatch:
 
 permissions:

@@ -4,6 +4,9 @@
 
 Folder ini berisi konfigurasi reverse proxy lokal menggunakan **Caddy** ([Caddyfile](Caddyfile)) agar backend `digilh-api`, frontend `digilh-web`, dan cookie sesi/HTTPS lokal berjalan pada satu domain terpadu `https://digilh.local`.
 
+[![Caddy](https://img.shields.io/badge/Caddy-1F88C0?style=flat-square&logo=caddy&logoColor=white)](https://caddyserver.com/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+
 ---
 
 ## Routing pada `Caddyfile`

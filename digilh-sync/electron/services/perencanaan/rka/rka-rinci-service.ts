@@ -721,9 +721,7 @@ export const syncRkaRinci = async (params: SyncRkaRinciParams) => {
 					status: 'synced'
 				})
 				.where(and(gt(stgRiRkaRinci.id, lastId), lte(stgRiRkaRinci.id, maxId)));
-		} catch {
-			console.log({ error: payload[0] });
-		}
+		} catch {}
 
 		lastId = maxId;
 		count += data.length;

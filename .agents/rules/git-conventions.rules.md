@@ -9,7 +9,7 @@ GIT & VERSION CONTROL CONVENTIONS (MONOREPO DIGILH)
 - Production Branch: `main` (repository `FranzaLeny/DigiLH`).
 - Integration Branch: `dev` (cabang pengembangan utama sebelum rilis ke `main`).
 - FORBIDDEN: Direct commit or push to `main` by ANYONE (including repository admins / AI agents). NEVER commit or push directly to `main` or `dev`.
-- FORBIDDEN: Creating a Pull Request directly to `main` from any branch other than `dev`. ONLY `dev` may open a PR into `main` (enforced by `.github/workflows/pr-router.yml` & `CI Gate`).
+- FORBIDDEN: Creating a Pull Request directly to `main` from any branch other than `dev` or `hotfix/*`. ONLY `dev` (normal release) or `hotfix/<scope>-<short-kebab-desc>` (urgent production hotfix) may open a PR into `main` (enforced by `.github/workflows/pr-router.yml` & `CI Gate`).
 - FORBIDDEN: Pushing to or modifying the old standalone GitHub repositories (`dlh-api-bunjs`, `dlh-lestari-shacdn`, `dlh-presensi-flutter`, `sipd-sync`), which remain active for other SKPDs.
 - Mandatory Workflow for Every Feature / Fix / Change:
   1. Ensure `dev` is synced with the latest `dev` and `main`.

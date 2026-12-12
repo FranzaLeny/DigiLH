@@ -12,7 +12,7 @@ DIGILH MONOREPO — AI AGENT & WORKSPACE GUIDE
 2. GLOBAL AGENT RULES (WAJIB DIBACA)
 
 - `.agents/rules/language.rules.md` — Kebijakan Bahasa Indonesia & integritas identifier kode
-- `.agents/rules/git-conventions.rules.md` — Proteksi `main` (nol commit langsung), wajib branch baru → PR ke `dev`, dan hanya `dev` → PR ke `main`
+- `.agents/rules/git-conventions.rules.md` — Proteksi `main` (nol commit langsung), wajib branch baru → PR ke `dev`, serta `dev` atau `hotfix/*` → PR ke `main` (wajib back-merge ke `dev`)
 - `.agents/rules/monorepo-boundaries.rules.md` — Isolasi antar aplikasi & koordinasi kontrak lintas proyek
 - `.agents/rules/issues-and-planning.rules.md` — Satu-satunya standar global penulisan issues & rencana teknis lintas aplikasi pada folder lokal `/issues/` (gitignored)
 

@@ -20,13 +20,22 @@ Backend RESTful API berbasis **Bun + Hono + Drizzle ORM + PostgreSQL** untuk eko
 
 ## Teknologi
 
-| Komponen           | Teknologi                                                          |
-| ------------------ | ------------------------------------------------------------------ |
-| Runtime            | Bun `1.4.4`                                                        |
-| Framework          | Hono + `@scalar/hono-api-reference`                                |
-| Database & ORM     | PostgreSQL 18 (`uuid-ossp`, `pg_trgm`, `btree_gist`) + Drizzle ORM |
-| Auth & Validasi    | Better Auth + Zod v4                                               |
-| Linter & Typecheck | Biome `2.6.7` + TypeScript `7.0.2`                                 |
+[![Bun](https://img.shields.io/badge/Bun-F472B6?style=flat-square&logo=bun&logoColor=white)](https://bun.sh/)
+[![Hono](https://img.shields.io/badge/Hono-E36002?style=flat-square&logo=hono&logoColor=white)](https://hono.dev/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Drizzle ORM](https://img.shields.io/badge/Drizzle_ORM-C5F74F?style=flat-square&logo=drizzle&logoColor=black)](https://orm.drizzle.team/)
+[![Better Auth](https://img.shields.io/badge/Better_Auth-000000?style=flat-square)](https://www.better-auth.com/)
+[![Zod](https://img.shields.io/badge/Zod-3E67B1?style=flat-square&logo=zod&logoColor=white)](https://zod.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Biome](https://img.shields.io/badge/Biome-60A5FA?style=flat-square&logo=biome&logoColor=white)](https://biomejs.dev/)
+
+| Komponen           | Teknologi                                                       |
+| ------------------ | --------------------------------------------------------------- |
+| Runtime            | Bun                                                             |
+| Framework          | Hono + `@scalar/hono-api-reference`                             |
+| Database & ORM     | PostgreSQL (`uuid-ossp`, `pg_trgm`, `btree_gist`) + Drizzle ORM |
+| Auth & Validasi    | Better Auth + Zod                                               |
+| Linter & Typecheck | Biome + TypeScript                                              |
 
 ---
 

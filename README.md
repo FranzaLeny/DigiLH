@@ -9,7 +9,7 @@ Workspace monorepo terpadu untuk seluruh aplikasi **DigiLH (Digitalisasi Integra
 ```mermaid
 flowchart TD
     Infra["digilh-infra (Caddy Reverse Proxy)<br/>https://digilh.local | :5050 | :5151"]
-    Web["digilh-web<br/>Next.js 16 + Bun (Port 3000)"]
+    Web["digilh-web<br/>Next.js + Bun (Port 3000)"]
     Api["digilh-api<br/>Hono + Drizzle ORM (Port 3001/5000)"]
     Db[("PostgreSQL<br/>digilh / digilh_test")]
     Mobile["digilh-mobile<br/>Flutter Android App (id.my.dlhlembata)"]
@@ -31,11 +31,11 @@ flowchart TD
 
 | Direktori | Peran | Stack Utama | Dokumentasi Khusus |
 | --- | --- | --- | --- |
-| `digilh-api/` | Backend RESTful API, OpenAPI 3.1, Auth & DB Drizzle | Bun `1.4.4`, Hono, PostgreSQL, Drizzle, Better Auth | [digilh-api/README.md](digilh-api/README.md) |
-| `digilh-web/` | Portal Publik, Dashboard Admin, Keuangan & Laboratorium | Bun `1.4.4`, Next.js 16, React 19, Tailwind v4, Shadcn UI | [digilh-web/README.md](digilh-web/README.md) |
+| `digilh-api/` | Backend RESTful API, OpenAPI, Auth & DB Drizzle | Bun, Hono, PostgreSQL, Drizzle, Better Auth | [digilh-api/README.md](digilh-api/README.md) |
+| `digilh-web/` | Portal Publik, Dashboard Admin, Keuangan & Laboratorium | Bun, Next.js, React, Tailwind CSS, Shadcn UI | [digilh-web/README.md](digilh-web/README.md) |
 | `digilh-mobile/` | Aplikasi Presensi Pegawai (Geofencing & Selfie) | Flutter (`digilh_mobile`), Riverpod, GoRouter, Dio, SQLite | [digilh-mobile/README.md](digilh-mobile/README.md) |
-| `digilh-sync/` | Aplikasi Desktop Scraper, Staging & Sinkronisasi SIPD | Electron 45, React 19, Vite, `@libsql/client`, Drizzle | [digilh-sync/README.md](digilh-sync/README.md) |
-| `digilh-infra/` | Opsional: contoh reverse proxy lokal (`digilh.local`) & pengelola PostgreSQL portable; lintas subdomain cukup pakai `BETTER_AUTH_DOMAIN` | Caddy `v2.10+`, [Caddyfile](digilh-infra/Caddyfile) | [digilh-infra/README.md](digilh-infra/README.md) |
+| `digilh-sync/` | Aplikasi Desktop Scraper, Staging & Sinkronisasi SIPD | Electron, React, Vite, `@libsql/client`, Drizzle | [digilh-sync/README.md](digilh-sync/README.md) |
+| `digilh-infra/` | Opsional: contoh reverse proxy lokal (`digilh.local`) & pengelola PostgreSQL portable; lintas subdomain cukup pakai `BETTER_AUTH_DOMAIN` | Caddy, [Caddyfile](digilh-infra/Caddyfile) | [digilh-infra/README.md](digilh-infra/README.md) |
 | `issues/` | Daftar backlog & catatan teknis lokal lintas proyek (gitignored) | Markdown lokal terpusat | — |
 
 ---
@@ -247,7 +247,7 @@ bun run test:mobile    # (Opsional) Unit test digilh-mobile
 - **Alur Branch & PR Wajib**:
   1. Setiap penambahan fitur, perbaikan bug, atau perubahan kode wajib membuat **branch baru** dari `dev` (misal `feat/api-...`, `fix/web-...`, `chore/sync-...`).
   2. Seluruh branch fitur boleh membuat **Pull Request ke `dev`**.
-  3. **Hanya branch `dev` yang diizinkan membuat Pull Request ke `main`** (dijaga otomatis oleh `pr-router.yml` & `CI Gate`).
+  3. **Hanya branch `dev` (rilis normal) atau `hotfix/*` (bug mendesak production) yang diizinkan membuat Pull Request ke `main`** (dijaga otomatis oleh `pr-router.yml` & `CI Gate`). Setelah `hotfix/*` di-merge ke `main`, wajib segera di-merge kembali ke `dev` (otomatis dibuatkan PR oleh `hotfix-sync.yml`).
 - **CI/CD GitHub Actions (`.github/workflows/pr-router.yml`)**: Hanya berjalan saat ada PR atau merge ke `dev` / `main`. Hanya check milik folder yang berubah yang dieksekusi, lalu divalidasi oleh job `CI Gate` (`ci-gate`).
 - **Deploy Vercel Terpisah**: `digilh-api` dan `digilh-web` masing-masing terhubung sebagai project Vercel terpisah dengan `Root Directory` masing-masing, `git.deploymentEnabled` (hanya `dev` untuk Preview dan `main` untuk Production), serta `ignoreCommand` sehingga build Vercel hanya berjalan ketika folder runtime proyek tersebut berubah di `dev` atau `main`.
 
